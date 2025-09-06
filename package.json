@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "devDependencies": {
+    "autocorrect-node": "^2.14.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.6"
+  },
+  "lint-staged": {
+    "content/**/*.{md,mdx}": [
+      "autocorrect --fix"
+    ]
+  }
+}
