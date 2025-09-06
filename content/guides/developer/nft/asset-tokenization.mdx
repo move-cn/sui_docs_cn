@@ -11,7 +11,7 @@ description: 了解如何在 Sui 区块链上对资产进行代币化。资产�
 
 这种策略使得更多的投资者能够参与，他们可能希望通过投资资产的一部分来降低风险，而不是成为唯一的所有者，从而扩大了对更广泛投资者的可访问性。
 
-这种代币模式类似于 [ERC1155](https://eips.ethereum.org/EIPS/eip-1155) 具有附加功能的多代币标准。 这使其成为在 Sui 上实现 Solidity 基于用例的合适选择。
+这种代币模式类似于 [ERC1155](https://eips.ethereum.org/EIPS/eip-1155) 具有附加功能的多代币标准。这使其成为在 Sui 上实现 Solidity 基于用例的合适选择。
 
 - **资产创建**
 
@@ -57,7 +57,7 @@ FT 具有合并（加入）或拆分的能力，当余额大于一时可以进�
 
 `tokenized_asset` 模块的运作方式类似于`coin `库
 
-当它接收到一个新的[one-time witness](concepts/sui-move-concepts/one-time-witness.mdx) 类型时, 它会创建一个数字化资产的独特表示。 该模块采用与 Coin 模块中某些方法类似的实现。它包含与资产代币化相关的功能，包括新资产创建、铸造、拆分、合并和燃烧。
+当它接收到一个新的[one-time witness](concepts/sui-move-concepts/one-time-witness.mdx) 类型时，它会创建一个数字化资产的独特表示。该模块采用与 Coin 模块中某些方法类似的实现。它包含与资产代币化相关的功能，包括新资产创建、铸造、拆分、合并和燃烧。
 
 **结构**
 
@@ -435,7 +435,7 @@ public fun publisher_mut(
 这类似于 launchpad 方法，并作为模板包用于每当需要将新资产表示为代币化资产时。
 
 有效地允许用户实时编辑此模板合约的字段并发布包含编辑内容的合约。
-此包实现了两个基本模块，每个模块满足资产代币化所需的不同功能。有关如何实现 Rust WASM 的更多详细信息，请参见 [Web Assembly](#webassembly-wasm-and-template-package) 部分.
+此包实现了两个基本模块，每个模块满足资产代币化所需的不同功能。有关如何实现 Rust WASM 的更多详细信息，请参见 [Web Assembly](#webassembly-wasm-and-template-package) 部分。
 
 - **模块**
 
@@ -784,7 +784,7 @@ Successfully verified dependencies on-chain against source.
 - 运行 npm run publish-template。
 - 选择并存储创建对象中的 Template Package ID、asset metadata ID、asset cap ID 和 publisher ID，并将其存储在您的 .env 文件中的相应字段中。
 
-有关此过程的更多详细信息，请参阅 setup 文件夹的[README](https://github.com/MystenLabs/asset-tokenization/tree/main/setup)。
+有关此过程的更多详细信息，请参阅 setup 文件夹的 [README](https://github.com/MystenLabs/asset-tokenization/tree/main/setup)。
 
 </TabItem>
 

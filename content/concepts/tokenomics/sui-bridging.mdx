@@ -2,31 +2,31 @@
 title: SUI 桥接
 ---
 
-桥接是将代币从一个区块链移动到另一个区块链的过程。当你使用桥接在不兼容的区块链之间移动代币时，桥接会将代币“包裹”起来，这意味着它们会转换为目标区块链的衍生代币。你可以将其他区块链的代币转移到SUI，也可以将SUI代币转移到其他区块链。
+桥接是将代币从一个区块链移动到另一个区块链的过程。当你使用桥接在不兼容的区块链之间移动代币时，桥接会将代币“包裹”起来，这意味着它们会转换为目标区块链的衍生代币。你可以将其他区块链的代币转移到 SUI，也可以将 SUI 代币转移到其他区块链。
 
-Sui通过[Wormhole Connect](#wormhole-connect)和[Wormhole Portal Bridge](#wormhole-portal-bridge)支持桥接。
+Sui 通过[Wormhole Connect](#wormhole-connect)和[Wormhole Portal Bridge](#wormhole-portal-bridge)支持桥接。
 
 ## Wormhole Connect {#wormhole-connect}
 
-用于将来自任何Wormhole支持链的代币桥接到Sui，并附带额外的Sui支付气费。开发人员还可以将Connect Token Bridge直接嵌入到其自己的网站和dApps中。
+用于将来自任何 Wormhole 支持链的代币桥接到 Sui，并附带额外的 Sui 支付气费。开发人员还可以将 Connect Token Bridge 直接嵌入到其自己的网站和 dApps 中。
 
-### Wormhole Connect资产支持 {#asset-support}
+### Wormhole Connect 资产支持 {#asset-support}
 
-最初，Wormhole Connect仅支持ETH、WETH、USDC、MATIC、WMATIC、BNB、WBNB、AVAX、WAVAX、FTM、WFTM、CELO、GLMR、WGLRM和SOL在Ethereum、Polygon、BSC、Avalanche、Celo、Moonbeam、Solana和Sui之间的锁定和铸造桥接。这意味着通过Wormhole Connect和底层Wormhole Token Bridge桥接的任何原生代币都将作为Wormhole铸造的代币接收到目标链上。在某些情况下，Wormhole铸造的代币是链上的规范表示。请参阅GitHub上的[Wormhole token list](https://github.com/wormhole-foundation/wormhole-token-list)。一些Wormhole铸造的代币支持在目标链的DEX上交换，以获取你需要的任何资产。
+最初，Wormhole Connect 仅支持 ETH、WETH、USDC、MATIC、WMATIC、BNB、WBNB、AVAX、WAVAX、FTM、WFTM、CELO、GLMR、WGLRM 和 SOL 在 Ethereum、Polygon、BSC、Avalanche、Celo、Moonbeam、Solana 和 Sui 之间的锁定和铸造桥接。这意味着通过 Wormhole Connect 和底层 Wormhole Token Bridge 桥接的任何原生代币都将作为 Wormhole 铸造的代币接收到目标链上。在某些情况下，Wormhole 铸造的代币是链上的规范表示。请参阅 GitHub 上的[Wormhole token list](https://github.com/wormhole-foundation/wormhole-token-list)。一些 Wormhole 铸造的代币支持在目标链的 DEX 上交换，以获取你需要的任何资产。
 
-### Wormhole Connect自动中继 {#automatic-relay}
+### Wormhole Connect 自动中继 {#automatic-relay}
 
-在基于EVM的链和Sui上，Wormhole Connect允许你在只在源链上支付气费的情况下桥接资产。自动中继功能代表用户在目标链上支付气费。
+在基于 EVM 的链和 Sui 上，Wormhole Connect 允许你在只在源链上支付气费的情况下桥接资产。自动中继功能代表用户在目标链上支付气费。
 
-### Wormhole Connect气费降落 {#gas-drop-off}
+### Wormhole Connect 气费降落 {#gas-drop-off}
 
-气费降落功能使用户能够在源链上支付额外的费用，以请求在目标链上获得少量的本地气体。例如，从以太坊桥接USDC到Sui的用户可以从其发送钱包支付以USDC计价的费用，以在其接收钱包中收到一些本地的SUI。这是除去他们正在桥接的USDC之外的额外费用。目前，气费降落仅在基于EVM的链和Sui上受支持。
+气费降落功能使用户能够在源链上支付额外的费用，以请求在目标链上获得少量的本地气体。例如，从以太坊桥接 USDC 到 Sui 的用户可以从其发送钱包支付以 USDC 计价的费用，以在其接收钱包中收到一些本地的 SUI。这是除去他们正在桥接的 USDC 之外的额外费用。目前，气费降落仅在基于 EVM 的链和 Sui 上受支持。
 
-要了解有关Wormhole Connect的更多信息，请参阅他们的[FAQ](https://docs.wormhole.com/wormhole/faqs)页面。
+要了解有关 Wormhole Connect 的更多信息，请参阅他们的[FAQ](https://docs.wormhole.com/wormhole/faqs)页面。
 
 ## Wormhole Portal Bridge {#bridge}
 
-由Wormhole提供动力的[Portal Bridge](https://www.portalbridge.com/sui)支持从[22个支持的Wormhole链](https://www.wormhole.com/network)中的任何一个桥接任何资产。
+由 Wormhole 提供动力的[Portal Bridge](https://www.portalbridge.com/sui)支持从[22 个支持的 Wormhole 链](https://www.wormhole.com/network)中的任何一个桥接任何资产。
 
 ## 代币地址列表 {#token-address-list}
 

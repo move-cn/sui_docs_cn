@@ -1,31 +1,31 @@
 ---
 title: zkLogin
-description: zkLogin是Sui的一种基元，使你能够使用OAuth凭证从Sui地址发送交易，而无需公开将两者关联起来。
+description: zkLogin 是 Sui 的一种基元，使你能够使用 OAuth 凭证从 Sui 地址发送交易，而无需公开将两者关联起来。
 ---
 
-zkLogin是Sui的一种基元，它使你能够使用OAuth凭证从Sui地址发送交易，而无需公开将两者关联起来。
+zkLogin 是 Sui 的一种基元，它使你能够使用 OAuth 凭证从 Sui 地址发送交易，而无需公开将两者关联起来。
 
-zkLogin设计时考虑了以下目标：
+zkLogin 设计时考虑了以下目标：
 
-- **简化入门流程：** zkLogin使你能够使用熟悉的OAuth登录流程在Sui上进行交易，消除了处理加密密钥或记住助记词的摩擦。
-- **自我托管：** zkLogin交易需要用户通过标准的OAuth登录流程进行批准，OAuth提供商不能代表用户进行交易。
-- **安全性：** zkLogin是一种两因素身份验证方案：发送交易需要来自最近OAuth登录的凭据和不由OAuth提供商管理的盐。攻击者即使攻击了OAuth帐户，也不能从用户对应的Sui地址进行交易，除非它们单独攻击了盐。
-- **隐私：** 零知识证明阻止第三方将Sui地址与其相应的OAuth标识符关联起来。
-- **可选的已验证身份：** 用户可以选择验证用于派生特定Sui地址的OAuth标识符。这为可验证的链上身份层奠定了基础。
-- **可访问性：** 由于Sui的[密码学灵活性](./transaction-auth/signatures.mdx)，zkLogin是几种原生Sui签名方案之一。它与其他Sui基元（如赞助交易和多重签名）集成。
-- **严谨性：** zkLogin的代码已由两家专门从事零知识的公司进行了独立的[审计](https://github.com/sui-foundation/security-audits/blob/main/docs/zksecurity_zklogin-circuits.pdf)。用于创建通用参考字符串的公共zkLogin仪式吸引了100多名参与者的贡献。
+- **简化入门流程：** zkLogin 使你能够使用熟悉的 OAuth 登录流程在 Sui 上进行交易，消除了处理加密密钥或记住助记词的摩擦。
+- **自我托管：** zkLogin 交易需要用户通过标准的 OAuth 登录流程进行批准，OAuth 提供商不能代表用户进行交易。
+- **安全性：** zkLogin 是一种两因素身份验证方案：发送交易需要来自最近 OAuth 登录的凭据和不由 OAuth 提供商管理的盐。攻击者即使攻击了 OAuth 帐户，也不能从用户对应的 Sui 地址进行交易，除非它们单独攻击了盐。
+- **隐私：** 零知识证明阻止第三方将 Sui 地址与其相应的 OAuth 标识符关联起来。
+- **可选的已验证身份：** 用户可以选择验证用于派生特定 Sui 地址的 OAuth 标识符。这为可验证的链上身份层奠定了基础。
+- **可访问性：** 由于 Sui 的[密码学灵活性](./transaction-auth/signatures.mdx)，zkLogin 是几种原生 Sui 签名方案之一。它与其他 Sui 基元（如赞助交易和多重签名）集成。
+- **严谨性：** zkLogin 的代码已由两家专门从事零知识的公司进行了独立的[审计](https://github.com/sui-foundation/security-audits/blob/main/docs/zksecurity_zklogin-circuits.pdf)。用于创建通用参考字符串的公共 zkLogin 仪式吸引了 100 多名参与者的贡献。
 
-你是希望将zkLogin集成到你的应用程序或钱包中的开发者吗？深入了解我们的[集成指南](#integration-guide)。
+你是希望将 zkLogin 集成到你的应用程序或钱包中的开发者吗？深入了解我们的[集成指南](#integration-guide)。
 
-如果你想了解zkLogin的工作原理，包括如何生成零知识证明以及Sui如何验证zkLogin交易，请参阅[此部分](#how-zklogin-works)。
+如果你想了解 zkLogin 的工作原理，包括如何生成零知识证明以及 Sui 如何验证 zkLogin 交易，请参阅[此部分](#how-zklogin-works)。
 
-如果你对zkLogin的安全模型和隐私考虑感兴趣，请访问此[页面](#security-and-privacy)。
+如果你对 zkLogin 的安全模型和隐私考虑感兴趣，请访问此[页面](#security-and-privacy)。
 
-还有更多问题吗？请查看[FAQ部分](#faq)。
+还有更多问题吗？请查看[FAQ 部分](#faq)。
 
-## OpenID提供商
+## OpenID 提供商
 
-以下表列出了可以支持zkLogin或目前正在审核中以确定它们是否可以支持zkLogin的OpenID提供商。
+以下表列出了可以支持 zkLogin 或目前正在审核中以确定它们是否可以支持 zkLogin 的 OpenID 提供商。
 
 | Provider     | Can support? | Devnet   | Testnet  | Mainnet  |
 | ------------ | ----------   | -------- | -------- | -------- |
@@ -45,20 +45,20 @@ zkLogin设计时考虑了以下目标：
 
 ## 集成指南
 
-以下是支持zkLogin启用交易的钱包或前端应用程序必须实现的高级流程：
+以下是支持 zkLogin 启用交易的钱包或前端应用程序必须实现的高级流程：
 
-1. 钱包创建一个临时KeyPair。
-1. 钱包提示用户完成OAuth登录流程，其中包含与临时公钥对应的随机数。
-1. 在收到JWT令牌后，钱包获取零知识证明。
-1. 钱包基于JWT令牌获取唯一的用户盐。OAuth主题标识符和盐可用于计算zkLogin Sui地址。
+1. 钱包创建一个临时 KeyPair。
+1. 钱包提示用户完成 OAuth 登录流程，其中包含与临时公钥对应的随机数。
+1. 在收到 JWT 令牌后，钱包获取零知识证明。
+1. 钱包基于 JWT 令牌获取唯一的用户盐。OAuth 主题标识符和盐可用于计算 zkLogin Sui 地址。
 1. 钱包使用临时私钥签署交易。
 1. 钱包提交交易，包括临时签名和零知识证明。
 
 让我们深入了解具体的实现细节。
 
-## 安装zkLogin TypeScript SDK
+## 安装 zkLogin TypeScript SDK
 
-要在项目中使用zkLogin TypeScript SDK，请在项目根目录中运行以下命令：
+要在项目中使用 zkLogin TypeScript SDK，请在项目根目录中运行以下命令：
 
 ```typescript
 npm install @mysten/zklogin
@@ -67,11 +67,11 @@ npm install @mysten/zklogin
 npm install @mysten/zklogin@experimental
 ```
 
-## 配置与OpenID提供商的开发者账户
+## 配置与 OpenID 提供商的开发者账户
 
-Sui目前支持Google、Facebook和Twitch。将来将启用更多兼容OpenID的提供商。
+Sui 目前支持 Google、Facebook 和 Twitch。将来将启用更多兼容 OpenID 的提供商。
 
-例如，以下TypeScript代码可用于构建用于测试的登录URL。
+例如，以下 TypeScript 代码可用于构建用于测试的登录 URL。
 
 ```typescript
 const REDIRECT_URI = '<YOUR_SITE_URL>';
@@ -89,104 +89,104 @@ const params = new URLSearchParams({
 const loginURL = `https://accounts.google.com/o/oauth2/v2/auth?${params}`;
 ```
 
-你必须在每个提供商中配置客户端ID（`$CLIENT_ID`）和重定向URL（`$REDIRECT_URL`）：
+你必须在每个提供商中配置客户端 ID（`$CLIENT_ID`）和重定向 URL（`$REDIRECT_URL`）：
 
 ### Google
 
-1. 注册Google Cloud账户并访问[仪表板](https://console.cloud.google.com/home/dashboard)。
-1. 选择"APIs & Services"然后选择"Credentials"，在那里可以找到客户端ID。设置重定向URL。这应该是钱包或应用程序前端。
+1. 注册 Google Cloud 账户并访问[仪表板](https://console.cloud.google.com/home/dashboard)。
+1. 选择"APIs & Services"然后选择"Credentials"，在那里可以找到客户端 ID。设置重定向 URL。这应该是钱包或应用程序前端。
 
 ![1](images/zklogin-google1.png '注册Google开发者账户')
 
-_注册Google开发者账户_
+_注册 Google 开发者账户_
 
 ![2](images/zklogin-google2.png '转到Credentials')
 
-_转到Credentials_
+_转到 Credentials_
 
 ![3](images/zklogin-google3.png '配置重定向URL')
 
-_配置重定向URL_
+_配置重定向 URL_
 
 ### Facebook
 
-1. 注册Facebook开发者账户并访问[仪表板](https://developers.facebook.com/apps/)。
+1. 注册 Facebook 开发者账户并访问[仪表板](https://developers.facebook.com/apps/)。
 
-1. 选择"Build your app"，然后选择"Products"，然后选择"Facebook Login"，在那里可以找到客户端ID。设置重定向URL。这应该是钱包或应用程序前端。
+1. 选择"Build your app"，然后选择"Products"，然后选择"Facebook Login"，在那里可以找到客户端 ID。设置重定向 URL。这应该是钱包或应用程序前端。
 
 ![1](images/zklogin-facebook1.png '注册Facebook开发者账户')
 
-_注册Facebook开发者账户_
+_注册 Facebook 开发者账户_
 
 ![2](images/zklogin-facebook2.png '转到Settings')
 
-_转到Settings_
+_转到 Settings_
 
 ### Twitch
 
-1. 注册Twitch开发者账户。访问[仪表板](https://dev.twitch.tv/console)。
+1. 注册 Twitch 开发者账户。访问[仪表板](https://dev.twitch.tv/console)。
 
-1. 转到"Register Your Application"，然后选择"Application"，在那里可以找到客户端ID。设置重定向URL。这应该是钱包或应用程序前端。
+1. 转到"Register Your Application"，然后选择"Application"，在那里可以找到客户端 ID。设置重定向 URL。这应该是钱包或应用程序前端。
 
 ![1](images/zklogin-twitch1.png "注册Twitch开发者账户")
 
-*注册Twitch开发者账户*
+*注册 Twitch 开发者账户*
 
 ![2](images/zklogin-twitch2.png "转到Console")
 
-*转到Console*
+*转到 Console*
 
 ### Kakao
 
-1. 注册Kakao开发者账户。访问[仪表板](https://developers.kakao.com/console/app)并添加一个应用。
+1. 注册 Kakao 开发者账户。访问[仪表板](https://developers.kakao.com/console/app)并添加一个应用。
 
 ![1](images/zklogin-kakao1.png "向Kakao添加应用")
 
-*向Kakao添加应用*
+*向 Kakao 添加应用*
 
-1. 转到"App Keys"，在那里可以找到不同平台对应的客户端ID。
+1. 转到"App Keys"，在那里可以找到不同平台对应的客户端 ID。
 
-- Native app key：用于通过Android或iOS SDK调用API。
-- JavaScript key：用于通过JavaScript SDK调用API。
-- REST API key：用于通过REST API调用API。
+- Native app key：用于通过 Android 或 iOS SDK 调用 API。
+- JavaScript key：用于通过 JavaScript SDK 调用 API。
+- REST API key：用于通过 REST API 调用 API。
 
 ![2](images/zklogin-kakao2.png "找到Client ID")
 
-*找到Client ID*
+*找到 Client ID*
 
-1. 切换打开"Kakao Login Activation"和"OpenID Connect Activation"。在"Product Settings"下的"Kakao Login"中设置重定向URL。这应该是钱包或应用程序前端。
+1. 切换打开"Kakao Login Activation"和"OpenID Connect Activation"。在"Product Settings"下的"Kakao Login"中设置重定向 URL。这应该是钱包或应用程序前端。
 
 ![1](images/zklogin-kakao3.png "设置重定向URL")
 
-*设置重定向URL*
+*设置重定向 URL*
 
 ### Slack
 
-1. 注册Slack开发者账户。访问[仪表板](https://api.slack.com/apps)并转到"Create New App"，然后选择"From scratch"。
+1. 注册 Slack 开发者账户。访问[仪表板](https://api.slack.com/apps)并转到"Create New App"，然后选择"From scratch"。
 
 	![1](images/zklogin-slack1.png "在Slack中创建应用")
 
-	*在Slack中创建应用*
+	*在 Slack 中创建应用*
 
-1. 在"App Credentials"下找到Client ID和Client Secret。
+1. 在"App Credentials"下找到 Client ID 和 Client Secret。
 
 	![1](images/zklogin-slack2.png "找到Client ID和Client Secret")
 
-	*找到Client ID和Client Secret*
+	*找到 Client ID 和 Client Secret*
 
-1. 在"Features"下的"OAuth & Permissions"中设置重定向URL。这应该是钱包或应用程序前端。
+1. 在"Features"下的"OAuth & Permissions"中设置重定向 URL。这应该是钱包或应用程序前端。
 
 	![1](images/zklogin-slack3.png "设置重定向URL")
 
-	*设置重定向URL*
+	*设置重定向 URL*
 
-## 获取JWT令牌
+## 获取 JWT 令牌
 
-1. 生成一个临时KeyPair。按照在传统钱包中生成KeyPair的相同过程进行。详细信息请参见 [Sui SDK](https://sdk.mystenlabs.com/typescript/cryptography/keypairs)。
+1. 生成一个临时 KeyPair。按照在传统钱包中生成 KeyPair 的相同过程进行。详细信息请参见 [Sui SDK](https://sdk.mystenlabs.com/typescript/cryptography/keypairs)。
 
-1. 为临时KeyPair设置过期时间。钱包决定最大时期是当前时期还是以后的时期。钱包还确定是否用户可以调整此设置。
+1. 为临时 KeyPair 设置过期时间。钱包决定最大时期是当前时期还是以后的时期。钱包还确定是否用户可以调整此设置。
 
-1. 使用配置的客户端ID、重定向URL、临时公钥和随机数组装OAuth URL：这是应用程序发送给用户以完成登录流程的内容，其中包括计算的[随机数](#notations)。
+1. 使用配置的客户端 ID、重定向 URL、临时公钥和随机数组装 OAuth URL：这是应用程序发送给用户以完成登录流程的内容，其中包括计算的[随机数](#notations)。
 
 ```typescript
 import { generateNonce, generateRandomness } from '@mysten/zklogin';
@@ -200,11 +200,11 @@ const ephemeralKeyPair = new Ed25519Keypair();
 const randomness = generateRandomness();
 const nonce = generateNonce(ephemeralKeyPair.getPublicKey(), maxEpoch, randomness);
 ```
-T认证流URL可以使用 `$CLIENT_ID`、`$REDIRECT_URL` 和 `$NONCE` 构建。
+T 认证流 URL 可以使用 `$CLIENT_ID`、`$REDIRECT_URL` 和 `$NONCE` 构建。
 
-对于某些提供商（在“仅认证流”中选择“是”），JWT令牌可以立即在认证流之后的重定向URL中找到。
+对于某些提供商（在“仅认证流”中选择“是”），JWT 令牌可以立即在认证流之后的重定向 URL 中找到。
 
-对于其他提供商（在“仅认证流”中选择“否”），认证流只返回重定向URL中的代码（`$AUTH_CODE`）。要检索JWT令牌，需要使用“Token Exchange URL”进行额外的POST调用。
+对于其他提供商（在“仅认证流”中选择“否”），认证流只返回重定向 URL 中的代码（`$AUTH_CODE`）。要检索 JWT 令牌，需要使用“Token Exchange URL”进行额外的 POST 调用。
 
 | Provider | Auth Flow URL | Token Exchange URL | Auth Flow Only |
 | ----------- | ----------- | ----------- | ----------- |
@@ -215,17 +215,17 @@ T认证流URL可以使用 `$CLIENT_ID`、`$REDIRECT_URL` 和 `$NONCE` 构建。
 | Apple | `https://appleid.apple.com/auth/authorize?client_id=$CLIENT_ID&redirect_uri=$REDIRECT_URL&scope=email&response_mode=form_post&response_type=code%20id_token&nonce=$NONCE` | N/A | Yes |
 | Slack | `https://slack.com/openid/connect/authorize?response_type=code&client_id=$CLIENT_ID&redirect_uri=$REDIRECT_URL&nonce=$NONCE&scope=openid` | `https://slack.com/api/openid.connect.token?code=$AUTH_CODE&client_id=$CLIENT_ID&client_secret=$CLIENT_SECRET` | No |
 
-## 解码JWT
+## 解码 JWT
 
-在成功重定向后，身份提供商将JWT令牌作为URL参数附加（以Google流程为例）
+在成功重定向后，身份提供商将 JWT 令牌作为 URL 参数附加（以 Google 流程为例）
 
 ```
 http://host/auth?id_token=tokenPartA.tokenPartB.tokenPartC&authuser=0&prompt=none
 ```
 
-`id_token` 参数是以编码格式的JWT令牌。你可以通过将其粘贴到 [jwt.io](https://jwt.io) 网站中来验证编码令牌的正确性并调查其结构。
+`id_token` 参数是以编码格式的 JWT 令牌。你可以通过将其粘贴到 [jwt.io](https://jwt.io) 网站中来验证编码令牌的正确性并调查其结构。
 
-要解码JWT，你可以使用类似 `jwt_decode` 的库，并将响应映射到提供的类型 `JwtPayload`：
+要解码 JWT，你可以使用类似 `jwt_decode` 的库，并将响应映射到提供的类型 `JwtPayload`：
 
 ```typescript
 
@@ -244,15 +244,15 @@ export interface JwtPayload {
 
 ## 用户盐管理
 
-在计算zkLogin Sui地址时使用用户盐（请参见 [定义](#address-definition)）。盐必须是一个16字节的值，或者小于`2n**128n`的整数。应用程序在维护用户盐时有几个选项：
+在计算 zkLogin Sui 地址时使用用户盐（请参见 [定义](#address-definition)）。盐必须是一个 16 字节的值，或者小于`2n**128n`的整数。应用程序在维护用户盐时有几个选项：
 1. 客户端端：
-   - 选项1：在访问钱包时请求用户输入盐，将责任转移到用户身上，用户需要记住盐。
-   - 选项2：浏览器或移动存储：确保适当的工作流程，以防止用户在更改设备或浏览器时失去钱包访问。一种方法是在设置新钱包时通过电子邮件发送盐。
+   - 选项 1：在访问钱包时请求用户输入盐，将责任转移到用户身上，用户需要记住盐。
+   - 选项 2：浏览器或移动存储：确保适当的工作流程，以防止用户在更改设备或浏览器时失去钱包访问。一种方法是在设置新钱包时通过电子邮件发送盐。
 2. 公开一个端点的后端服务，该端点为每个用户一致返回唯一的盐。
-   - 选项3：在传统数据库中（例如 `user` 或 `password` 表）存储从用户标识符（例如 `sub`）到用户盐的映射。每个用户的盐是唯一的。
-   - 选项4：实现一个服务，保留主种子值，并通过验证和解析JWT令牌派生用户盐，使用密钥派生，例如使用 `HKDF(ikm = seed, salt = iss || aud, info = sub)` 在 [这里](https://github.com/MystenLabs/fastcrypto/blob/e6161f9279510e89bd9e9089a09edc018b30fbfe/fastcrypto/src/hmac.rs#L121)定义。请注意，此选项不允许在主种子上进行旋转或更改客户端ID（即aud），否则将导致派生不同用户地址，可能会导致资金丢失。
+   - 选项 3：在传统数据库中（例如 `user` 或 `password` 表）存储从用户标识符（例如 `sub`）到用户盐的映射。每个用户的盐是唯一的。
+   - 选项 4：实现一个服务，保留主种子值，并通过验证和解析 JWT 令牌派生用户盐，使用密钥派生，例如使用 `HKDF(ikm = seed, salt = iss || aud, info = sub)` 在 [这里](https://github.com/MystenLabs/fastcrypto/blob/e6161f9279510e89bd9e9089a09edc018b30fbfe/fastcrypto/src/hmac.rs#L121)定义。请注意，此选项不允许在主种子上进行旋转或更改客户端 ID（即 aud），否则将导致派生不同用户地址，可能会导致资金丢失。
 
-以下是Mysten Labs维护的盐服务器的示例请求和响应（使用选项4）。如果你希望使用Mysten运行的盐服务器，请联系我们以将你注册的客户端ID列入白名单。只有使用已列入白名单的客户端ID进行身份验证的有效JWT令牌才会被接受。
+以下是 Mysten Labs 维护的盐服务器的示例请求和响应（使用选项 4）。如果你希望使用 Mysten 运行的盐服务器，请联系我们以将你注册的客户端 ID 列入白名单。只有使用已列入白名单的客户端 ID 进行身份验证的有效 JWT 令牌才会被接受。
 
 ```bash
 curl -X POST https://salt.api.mystenlabs.com/get_salt -H 'Content-Type: application/json' -d '{"token": "$JWT_TOKEN"}'
@@ -260,11 +260,11 @@ curl -X POST https://salt.api.mystenlabs.com/get_salt -H 'Content-Type: applicat
 Response: {"salt":"129390038577185583942388216820280642146"}
 ```
 
-用户盐用于断开OAuth标识符（sub）与链上Sui地址之间的关联，以避免将Web2凭据与Web3凭据关联起来。尽管失去或滥用盐可能会启用此关联，但不会危及资金控制或zkLogin资产权限。请参阅更多讨论 [这里](#security-and-privacy)。
+用户盐用于断开 OAuth 标识符（sub）与链上 Sui 地址之间的关联，以避免将 Web2 凭据与 Web3 凭据关联起来。尽管失去或滥用盐可能会启用此关联，但不会危及资金控制或 zkLogin 资产权限。请参阅更多讨论 [这里](#security-and-privacy)。
 
-## 获取用户的Sui地址
+## 获取用户的 Sui 地址
 
-一旦OAuth流程完成，JWT令牌可以在重定向URL中找到。结合用户盐，可以按照以下步骤派生zkLogin地址：
+一旦 OAuth 流程完成，JWT 令牌可以在重定向 URL 中找到。结合用户盐，可以按照以下步骤派生 zkLogin 地址：
 
 ```typescript
 import { jwtToAddress } from '@mysten/zklogin';
@@ -274,9 +274,9 @@ const zkLoginUserAddress = jwtToAddress(jwt, userSalt);
 
 ## 获取零知识证明
 
-下一步是获取ZK证明。这是对临时密钥对的一种证明，证明临时密钥对是有效的。
+下一步是获取 ZK 证明。这是对临时密钥对的一种证明，证明临时密钥对是有效的。
 
-首先，生成扩展的临时公钥，以将其用作ZKP的输入。
+首先，生成扩展的临时公钥，以将其用作 ZKP 的输入。
 
 ```typescript
 import { getExtendedEphemeralPublicKey } from '@mysten/zklogin';
@@ -284,26 +284,26 @@ import { getExtendedEphemeralPublicKey } from '@mysten/zklogin';
 const extendedEphemeralPublicKey = getExtendedEphemeralPublicKey(ephemeralKeyPair.getPublicKey());
 ```
 
-如果之前的临时密钥对已过期或无法访问，你需要获取一个新的ZK证明。
+如果之前的临时密钥对已过期或无法访问，你需要获取一个新的 ZK 证明。
 
-由于在客户端生成ZK证明可能会消耗大量资源并且潜在地较慢，建议钱包使用专用于ZK证明生成的后端服务端点。
+由于在客户端生成 ZK 证明可能会消耗大量资源并且潜在地较慢，建议钱包使用专用于 ZK 证明生成的后端服务端点。
 
 有两个选项：
-1. 调用Mysten Labs维护的证明服务
-1. 在你的后端使用提供的Docker映像运行证明服务。
+1. 调用 Mysten Labs 维护的证明服务
+1. 在你的后端使用提供的 Docker 映像运行证明服务。
 
-### 调用Mysten Labs维护的证明服务
+### 调用 Mysten Labs 维护的证明服务
 
-如果你希望在Mainnet上使用Mysten运行的ZK Proving Service，请联系我们，以便将你的注册客户端ID列入白名单。仅接受使用列入白名单的客户端ID进行身份验证的有效JWT令牌。
+如果你希望在 Mainnet 上使用 Mysten 运行的 ZK Proving Service，请联系我们，以便将你的注册客户端 ID 列入白名单。仅接受使用列入白名单的客户端 ID 进行身份验证的有效 JWT 令牌。
 
-要使用`prover-dev`端点，你无需列入白名单客户端ID。请注意，使用`prover-dev`端点生成的证明只能提交用于Devnet zkLogin交易，将其提交到Testnet或Mainnet将失败。
+要使用`prover-dev`端点，你无需列入白名单客户端 ID。请注意，使用`prover-dev`端点生成的证明只能提交用于 Devnet zkLogin 交易，将其提交到 Testnet 或 Mainnet 将失败。
 
 | 网络 | Prover URL |
 | ------- | ---------- |
 | Mainnet, Testnet | https://prover.mystenlabs.com/v1 |
 | Devnet | https://prover-dev.mystenlabs.com/v1 |
 
-你可以使用BigInt或Base64编码来处理 `extendedEphemeralPublicKey`，`jwtRandomness`和 `salt`。以下示例展示了两个样本请求，第一个使用BigInt编码，第二个使用Base64。
+你可以使用 BigInt 或 Base64 编码来处理 `extendedEphemeralPublicKey`，`jwtRandomness`和 `salt`。以下示例展示了两个样本请求，第一个使用 BigInt 编码，第二个使用 Base64。
 
 ```bash
 curl -X POST $PROVER_URL -H 'Content-Type: application/json' \
@@ -347,9 +347,9 @@ curl -X POST $PROVER_URL -H 'Content-Type: application/json' \
 }
 ```
 
-### 如何处理CORS错误
+### 如何处理 CORS 错误
 
-为了避免在前端应用中可能出现的CORS错误，建议将此调用委托给后端服务。
+为了避免在前端应用中可能出现的 CORS 错误，建议将此调用委托给后端服务。
 
 响应可以映射到 zkLogin SDK 的 `getZkLoginSignature` 方法的输入参数类型。
 
@@ -555,7 +555,7 @@ client.executeTransactionBlock({
 
 ### JWT 令牌 (JSON Web Token)
 
-JWT 令牌可以在用户完成 OAuth 登录流程后在 RP 的重定向 URL 中找到（即 `https://redirect.com?id_token=$JWT_TOKEN`）。JWT 令牌包含一个 `header`、`payload` 和一个 `signature`。签名是可以根据 `jwt_message = header + . + payload` 及其由 `kid` 标识的 JWK 验证的 RSA 签名。`payload` 包含许多声明的 JSON，是名称-值对。请参阅下文，了解与 zkLogin 协议相关的特定声明。
+JWT 令牌可以在用户完成 OAuth 登录流程后在 RP 的重定向 URL 中找到（即 `https://redirect.com?id_token=$JWT_TOKEN`）。JWT 令牌包含一个 `header`、`payload` 和一个 `signature`。签名是可以根据 `jwt_message = header + . + payload` 及其由 `kid` 标识的 JWK 验证的 RSA 签名。`payload` 包含许多声明的 JSON，是名称 - 值对。请参阅下文，了解与 zkLogin 协议相关的特定声明。
 
 **Header**
 

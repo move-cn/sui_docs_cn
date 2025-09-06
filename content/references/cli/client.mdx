@@ -94,12 +94,12 @@ $ sui client switch --env mainnet
 Active environment switched to [mainnet]
 ```
 
-执行这个命令后，如果您运行 sui client envs，会在表格中 mainnet 对应行的 active 列看到一个星号（或active），表示它是当前活跃的网络。
+执行这个命令后，如果您运行 sui client envs，会在表格中 mainnet 对应行的 active 列看到一个星号（或 active），表示它是当前活跃的网络。
 
 ### 获取当前环境
 
 
-使用 `sui client active-address` 命令来查看当前地址。当您没有提供Sui地址值时，CLI将使用当前活动地址来执行特定于地址的CLI命令（例如 `sui client objects` ）。
+使用 `sui client active-address` 命令来查看当前地址。当您没有提供 Sui 地址值时，CLI 将使用当前活动地址来执行特定于地址的 CLI 命令（例如 `sui client objects` ）。
 ```shell
 $ sui client active-address
 0x514692f08249c3e9951234ce29074695840422564bff85e424b56de462913e0d
@@ -107,7 +107,7 @@ $ sui client active-address
 
 ### 根据地址获取对象信息
 
-使用 `sui client objects` 命令来列出当前地址拥有对象的摘要信息。您可以向该命令提供一个Sui地址，以列出特定地址的对象。例如，本示例展示了如何列出当前地址拥有的对象信息。
+使用 `sui client objects` 命令来列出当前地址拥有对象的摘要信息。您可以向该命令提供一个 Sui 地址，以列出特定地址的对象。例如，本示例展示了如何列出当前地址拥有的对象信息。
 
 ```
 $ sui client objects 0x36df11369cf00ecf0be68d6ba965b0abe2e883bc5245911e3a29ebfa0aaf6b69
@@ -130,7 +130,7 @@ $ sui client objects 0x36df11369cf00ecf0be68d6ba965b0abe2e883bc5245911e3a29ebfa0
 
 ### 获取对象的完整信息
 
-使用 `sui client object <OBJECT-ID>` 命令来列出您提供的ID的对象信息。这个示例显示了一个Coin对象的信息：
+使用 `sui client object <OBJECT-ID>` 命令来列出您提供的 ID 的对象信息。这个示例显示了一个 Coin 对象的信息：
 
 ```
 $ sui client object 0xfffbb30ccb631f15f6cd36700589fc9c31cb04af28a95f3ed26d62daf3acb57f
@@ -158,7 +158,7 @@ $ sui client object 0xfffbb30ccb631f15f6cd36700589fc9c31cb04af28a95f3ed26d62daf3
 
 ### 获取一个对象的动态（对象）字段
 
-使用 `sui client dynamic-field <DYNAMIC-FIELD-ID>` 命令来列出您提供的ID的动态字段的详细信息。
+使用 `sui client dynamic-field <DYNAMIC-FIELD-ID>` 命令来列出您提供的 ID 的动态字段的详细信息。
 
 ```
 $ sui client dynamic-field 0x5
@@ -184,16 +184,16 @@ $ sui client dynamic-field 0x5
 
 ## 发布 Move 包
 
-`sui client` 命令的主要用途之一是在Sui网络上发布智能合约。以下示例将当前环境切换到Devnet，然后构建、测试并发布[Sui 代码库](https://github.com/MystenLabs/sui/tree/main/examples/move)中提供的一个现有Move示例：
+`sui client` 命令的主要用途之一是在 Sui 网络上发布智能合约。以下示例将当前环境切换到 Devnet，然后构建、测试并发布[Sui 代码库](https://github.com/MystenLabs/sui/tree/main/examples/move)中提供的一个现有 Move 示例：
 
-此示例中还使用了sui move命令。要了解更多有关这些命令的信息，请参阅 [Sui Move CLI](./move.mdx)。
+此示例中还使用了 sui move 命令。要了解更多有关这些命令的信息，请参阅 [Sui Move CLI](./move.mdx)。
 
-1. 打开终端或控制台，导航到您本地Sui存储库的根目录，然后转到move_tutorial示例。
+1. 打开终端或控制台，导航到您本地 Sui 存储库的根目录，然后转到 move_tutorial 示例。
     ```shell
     cd examples/move
     cd first_package
     ```
-2. 切换到Devnet网络。此命令使用了一个别名，所以devnet的值可能会因您在配置中设置的别名而不同。根据您的配置设置，请使用正确的别名值执行以下命令。
+2. 切换到 Devnet 网络。此命令使用了一个别名，所以 devnet 的值可能会因您在配置中设置的别名而不同。根据您的配置设置，请使用正确的别名值执行以下命令。
     ```shell
     sui client switch --env devnet
     ```
@@ -227,12 +227,12 @@ $ sui client dynamic-field 0x5
     │ Used   │ 4565       │ 4565       │
     ╰────────┴────────────┴────────────╯
     ```
-6. 使用 `sui client gas` 命令来验证当前地址是否具有用于支付Gas的代币。在这个示例中，控制台会返回当前地址没有代币。
+6. 使用 `sui client gas` 命令来验证当前地址是否具有用于支付 Gas 的代币。在这个示例中，控制台会返回当前地址没有代币。
     ```shell
     $ sui client gas
     No gas coins are owned by this address
     ```
-7. 如果您需要代币，请使用cURL命令为地址获取Gas（在Mainnet不可用）。有关在开发网络上为地址获取燃料的更多信息，请参阅[获取Sui代币](/guides/developer/getting-started/get-coins.mdx)。
+7. 如果您需要代币，请使用 cURL 命令为地址获取 Gas（在 Mainnet 不可用）。有关在开发网络上为地址获取燃料的更多信息，请参阅[获取 Sui 代币](/guides/developer/getting-started/get-coins.mdx)。
     ```shell
     $ curl --location --request POST 'https://faucet.devnet.sui.io/v1/gas' \
     --header 'Content-Type: application/json' \
@@ -348,7 +348,7 @@ $ sui client dynamic-field 0x5
 
 ## 帮助
 
-Sui CLI 中每一个命令都提供了相关帮助提示. 例如`sui client call --help`:
+Sui CLI 中每一个命令都提供了相关帮助提示。例如`sui client call --help`:
 
 ```
 Call Move function

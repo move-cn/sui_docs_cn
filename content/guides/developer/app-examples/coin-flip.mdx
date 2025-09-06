@@ -2,27 +2,27 @@
 title: 抛硬币
 ---
 
-本指南演示了在Move中编写模块 (智能合约)，在Devnet上部署它，并添加一个TypeScript前端以与该模块进行通信。
+本指南演示了在 Move 中编写模块 (智能合约)，在 Devnet 上部署它，并添加一个 TypeScript 前端以与该模块进行通信。
 
-Satoshi Coin Flip是一个dApp，利用可验证随机函数 (VRF) 在 Sui 区块链上创建一个公平的硬币游戏。用户（人类）与庄家（模块）进行游戏，并在正反面之间下注。然后，根据游戏的结果，用户要么获得其下注金额的两倍，要么什么都没有。
+Satoshi Coin Flip 是一个 dApp，利用可验证随机函数 (VRF) 在 Sui 区块链上创建一个公平的硬币游戏。用户（人类）与庄家（模块）进行游戏，并在正反面之间下注。然后，根据游戏的结果，用户要么获得其下注金额的两倍，要么什么都没有。
 
-本指南假定你已经[安装了Sui](../getting-started/sui-install.mdx)并了解Sui的基础知识。
+本指南假定你已经[安装了 Sui](../getting-started/sui-install.mdx)并了解 Sui 的基础知识。
 
 ## 后端
 
-与所有Sui dApp一样，Satoshi Coin Flip的逻辑由链上的Move包提供支持。以下说明将带你完成创建和发布该模块的步骤。
+与所有 Sui dApp 一样，Satoshi Coin Flip 的逻辑由链上的 Move 包提供支持。以下说明将带你完成创建和发布该模块的步骤。
 
 ### House 模块
 
-这个示例使用了多个模块来创建Satoshi Coin Flip游戏的包。第一个模块是`house_data.move`。你需要在某个地方存储游戏数据，在这个模块中，你为所有房屋数据创建了一个[共享对象](concepts/object-ownership/shared.mdx)。
+这个示例使用了多个模块来创建 Satoshi Coin Flip 游戏的包。第一个模块是`house_data.move`。你需要在某个地方存储游戏数据，在这个模块中，你为所有房屋数据创建了一个[共享对象](concepts/object-ownership/shared.mdx)。
 
 :::info
 
-Move模块的完整源代码，包括注释和其密码学概述，可以在[Satoshi Coin Flip存储库](https://github.com/MystenLabs/satoshi-coin-flip)中找到。
+Move 模块的完整源代码，包括注释和其密码学概述，可以在[Satoshi Coin Flip 存储库](https://github.com/MystenLabs/satoshi-coin-flip)中找到。
 
 :::
 
-在开始之前，你必须初始化一个Move包。在你想要存储示例的目录中打开终端或控制台，并运行以下命令创建一个名为`satoshi_flip`的空包：
+在开始之前，你必须初始化一个 Move 包。在你想要存储示例的目录中打开终端或控制台，并运行以下命令创建一个名为`satoshi_flip`的空包：
 
 ```shell
 sui move new satoshi_flip
@@ -561,7 +561,7 @@ module satoshi_flip::single_player_satoshi {
 
 {@include: ../../../snippets/publish-to-devnet-with-coins.mdx}
 
-该包应该成功部署。 现在，是时候创建一个可以与之交互的前端了。
+该包应该成功部署。现在，是时候创建一个可以与之交互的前端了。
 
 ## 前端
 
@@ -571,17 +571,17 @@ module satoshi_flip::single_player_satoshi {
 
 :::
 
-为了向用户公开你创建的后端，你需要一个前端 (UI)。 在本部分中，你将使用 [Sui Typescript SDK](https://sdk.mystenlabs.com/typescript) 和 [Sui dApp Kit](https://sdk.mystenlabs.com/dapp-) 创建一个 React 前端项目 kit 与已部署的智能合约进行交互。
+为了向用户公开你创建的后端，你需要一个前端 (UI)。在本部分中，你将使用 [Sui Typescript SDK](https://sdk.mystenlabs.com/typescript) 和 [Sui dApp Kit](https://sdk.mystenlabs.com/dapp-) 创建一个 React 前端项目 kit 与已部署的智能合约进行交互。
 
 ### 初始化项目
 
 :::info
 
-以下说明使用“pnpm”作为包管理器。 如果需要，请按照 [`pnpm` 安装说明](https://pnpm.io/installation) 进行操作。
+以下说明使用“pnpm”作为包管理器。如果需要，请按照 [`pnpm` 安装说明](https://pnpm.io/installation) 进行操作。
 
 :::
 
-首先，初始化你的前端项目。 要快速完成此操作，请使用 [`create-dapp` 工具](https://sdk.mystenlabs.com/dapp-kit/create-dapp) 使用 [dApp Kit](https://sdk. mystenlabs.com/dapp-kit)。 在终端或控制台中运行以下命令：
+首先，初始化你的前端项目。要快速完成此操作，请使用 [`create-dapp` 工具](https://sdk.mystenlabs.com/dapp-kit/create-dapp) 使用 [dApp Kit](https://sdk. mystenlabs.com/dapp-kit)。在终端或控制台中运行以下命令：
 
 ```
 pnpm create @mysten/dapp

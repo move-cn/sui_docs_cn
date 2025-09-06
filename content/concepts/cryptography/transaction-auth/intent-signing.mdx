@@ -69,7 +69,7 @@ const signature = await this.signData(intentMessage);
 在底层，Rust 中的 `new_secure` 方法和 TypeScript 中的 `signData` 方法执行以下操作：
  1. 将意图消息序列化为包含 3 字节意图和交易数据的 BCS 序列化字节的连接。
  1. 应用 Blake2b 哈希以获取 32 字节摘要。
- 1. 将摘要传递给签名 API，对应于签名者的每个支持的方案。支持的签名方案有纯 Ed25519、ECDSA Secp256k1 和 ECDSA Secp256r1。请查看[Sui签名](./signatures.mdx#signature-requirements)以获取每种方案的要求。
+ 1. 将摘要传递给签名 API，对应于签名者的每个支持的方案。支持的签名方案有纯 Ed25519、ECDSA Secp256k1 和 ECDSA Secp256r1。请查看[Sui 签名](./signatures.mdx#signature-requirements)以获取每种方案的要求。
 
 ## 权威签名
 
