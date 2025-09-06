@@ -1,22 +1,22 @@
 ---
 title: 可编程交易块
-description: 可编程交易块是在Sui上完成交易的一组命令。
+description: 可编程交易块是在 Sui 上完成交易的一组命令。
 ---
 
-在Sui上，交易不仅仅是资产流动的基本记录。Sui上的交易由一系列命令组成，这些命令在输入上执行以定义交易的结果。这些命令组被称为可编程交易块（PTBs），它们定义了Sui上的所有用户交易。PTBs允许用户在单个交易中调用多个Move函数，管理其对象和代币，而无需发布新的Move包。PTBs专为自动化和交易构建器而设计，是生成交易的轻量而灵活的方式。然而，不支持更复杂的编程模式，如循环，在这些情况下，你必须发布新的Move包。
+在 Sui 上，交易不仅仅是资产流动的基本记录。Sui 上的交易由一系列命令组成，这些命令在输入上执行以定义交易的结果。这些命令组被称为可编程交易块（PTBs），它们定义了 Sui 上的所有用户交易。PTBs 允许用户在单个交易中调用多个 Move 函数，管理其对象和代币，而无需发布新的 Move 包。PTBs 专为自动化和交易构建器而设计，是生成交易的轻量而灵活的方式。然而，不支持更复杂的编程模式，如循环，在这些情况下，你必须发布新的 Move 包。
 
-正如前面提到的，每个PTB由独立的交易命令（有时简称为交易或命令）组成。每个交易命令按顺序执行，你可以在任何后续交易命令中使用一个交易命令的结果。所有块中所有交易命令的效果，特别是对象修改或转移，在交易结束时以原子方式应用。如果一个交易命令失败，则整个块失败，不会应用来自命令的任何效果。
+正如前面提到的，每个 PTB 由独立的交易命令（有时简称为交易或命令）组成。每个交易命令按顺序执行，你可以在任何后续交易命令中使用一个交易命令的结果。所有块中所有交易命令的效果，特别是对象修改或转移，在交易结束时以原子方式应用。如果一个交易命令失败，则整个块失败，不会应用来自命令的任何效果。
 
-一个PTB可以在单个执行中执行多达1,024个独特的操作，而在传统区块链上的交易需要执行1,024次以实现相同的结果。该结构还促进了更便宜的气费。单独执行交易的成本总是高于将这些相同的交易集中在PTB中的成本。
+一个 PTB 可以在单个执行中执行多达 1,024 个独特的操作，而在传统区块链上的交易需要执行 1,024 次以实现相同的结果。该结构还促进了更便宜的气费。单独执行交易的成本总是高于将这些相同的交易集中在 PTB 中的成本。
 
-本主题的其余部分介绍了交易命令的执行语义。它假设对Sui对象模型和Move语言有一定的了解。有关这些主题的更多信息，请参见以下文档：
+本主题的其余部分介绍了交易命令的执行语义。它假设对 Sui 对象模型和 Move 语言有一定的了解。有关这些主题的更多信息，请参见以下文档：
 
 - [对象模型](../object-model.mdx)
-- [Move概念](../sui-move-concepts.mdx)
+- [Move 概念](../sui-move-concepts.mdx)
 
 ## 交易类型
 
-与执行语义相关的PTB的两个部分。其他交易信息，如交易发件人或气体限制，可能会被引用，但超出了范围。PTB的结构如下：
+与执行语义相关的 PTB 的两个部分。其他交易信息，如交易发件人或气体限制，可能会被引用，但超出了范围。PTB 的结构如下：
 
 ```rust
 {
@@ -26,35 +26,35 @@ description: 可编程交易块是在Sui上完成交易的一组命令。
 ```
 
 深入了解两个主要组成部分：
-- `inputs` 值是一个参数向量，`[Input]`。这些参数可以是对象或纯值，你可以在命令中使用它们。这些对象要么由发送方拥有，要么是共享/不可变对象。纯值表示简单的Move值，如 `u64` 或 `String` 值，你可以纯粹地通过它们的字节构建。由于历史原因，在Rust实现中，`Input` 被称为 `CallArg`。
+- `inputs` 值是一个参数向量，`[Input]`。这些参数可以是对象或纯值，你可以在命令中使用它们。这些对象要么由发送方拥有，要么是共享/不可变对象。纯值表示简单的 Move 值，如 `u64` 或 `String` 值，你可以纯粹地通过它们的字节构建。由于历史原因，在 Rust 实现中，`Input` 被称为 `CallArg`。
 - `commands` 值是一个命令向量，`[Command]`。可能的命令包括：
   - `TransferObjects` 将多个（一个或多个）对象发送到指定地址。
   - `SplitCoins` 从单个代币中拆分多个（一个或多个）代币。可以是任何 `sui::coin::Coin<_>` 对象。
   - `MergeCoins` 将多个（一个或多个）代币合并为一个代币。可以合并任何 `sui::coin::Coin<_>` 对象，只要它们都是相同类型的。
-  - `MakeMoveVec` 创建一个Move值的向量（可能为空）。主要用于构造将用作 `MoveCall` 参数的Move值的向量。
-  - `MoveCall` 调用已发布包中的 `entry` 或 `public` Move函数。
+  - `MakeMoveVec` 创建一个 Move 值的向量（可能为空）。主要用于构造将用作 `MoveCall` 参数的 Move 值的向量。
+  - `MoveCall` 调用已发布包中的 `entry` 或 `public` Move 函数。
   - `Publish` 创建一个新包并调用该包中每个模块的 `init` 函数。
   - `Upgrade` 升级现有包。升级由该包的 `sui::package::UpgradeCap` 限制。
 
 ## 输入和结果
 
-输入和结果是你可以在交易命令中使用的两种类型的值。输入是提供给PTB的值，而结果是由PTB命令产生的值。输入可以是对象或简单的Move值，而结果可以是任意的Move值（包括对象）。
+输入和结果是你可以在交易命令中使用的两种类型的值。输入是提供给 PTB 的值，而结果是由 PTB 命令产生的值。输入可以是对象或简单的 Move 值，而结果可以是任意的 Move 值（包括对象）。
 
 可以将输入和结果看作填充值数组。对于输入，有一个单一的数组，但对于结果，对于每个单独的交易命令都有一个数组，从而创建了一个结果值的二维数组。你可以通过借用（可变或不可变）、复制（如果类型允许）或移动（从数组中取出值而不重新索引）来访问这些值。
 
 ### 输入
 
-PTB的输入参数可广泛分为对象或纯值两种。这些参数的直接实现通常由交易构建器或SDK所隐藏。本节描述了在指定输入列表 `[Input]` 时Sui网络需要的信息或数据。每个 `Input` 都是一个对象，`Input::Object(ObjectArg)`，其中包含指定要使用的对象的必要元数据，或者是纯值，`Input::Pure(PureArg)`，其中包含值的字节。
+PTB 的输入参数可广泛分为对象或纯值两种。这些参数的直接实现通常由交易构建器或 SDK 所隐藏。本节描述了在指定输入列表 `[Input]` 时 Sui 网络需要的信息或数据。每个 `Input` 都是一个对象，`Input::Object(ObjectArg)`，其中包含指定要使用的对象的必要元数据，或者是纯值，`Input::Pure(PureArg)`，其中包含值的字节。
 
 对于对象输入，所需的元数据取决于对象的[所有权](../object-ownership.mdx)类型。`ObjectArg` 枚举的数据如下：
 
-如果对象由地址拥有（或它是不可变的），则使用 `ObjectArg::ImmOrOwnedObject(ObjectID, SequenceNumber, ObjectDigest)`。三元组分别指定对象的ID、其序列号（也称为版本）和对象数据的摘要。
+如果对象由地址拥有（或它是不可变的），则使用 `ObjectArg::ImmOrOwnedObject(ObjectID, SequenceNumber, ObjectDigest)`。三元组分别指定对象的 ID、其序列号（也称为版本）和对象数据的摘要。
 
 如果对象是共享的，则使用 `Object::SharedObject { id: ObjectID, initial_shared_version: SequenceNumber, mutable: bool }`。与 `ImmOrOwnedObject` 不同，共享对象的版本和摘要由网络的共识协议确定。`initial_shared_version` 是对象首次共享时的版本，当协议尚未看到带有该对象的事务时，它由共识使用。虽然所有共享对象都可以被变更，但 `mutable` 标志指示该对象在此事务中是否可变。在 `mutable` 标志设置为 `false` 的情况下，对象是只读的，系统可以并行安排其他只读事务。
 
-如果对象由另一个对象拥有，例如通过 `TransferObjects` 命令或 `sui::transfer::transfer` 函数将其发送到对象的ID，则使用 `ObjectArg::Receiving(ObjectID, SequenceNumber, ObjectDigest)`。对象数据与 `ImmOrOwnedObject` 案例相同。
+如果对象由另一个对象拥有，例如通过 `TransferObjects` 命令或 `sui::transfer::transfer` 函数将其发送到对象的 ID，则使用 `ObjectArg::Receiving(ObjectID, SequenceNumber, ObjectDigest)`。对象数据与 `ImmOrOwnedObject` 案例相同。
 
-对于纯输入，提供的唯一数据是[BCS](https://github.com/MystenLabs/sui/blob/main/crates/sui-framework/docs/bcs.md)字节，这些字节被反序列化以构造Move值。并非所有Move值都可以从BCS字节构造出来。这意味着即使字节与给定Move类型的预期布局匹配，它们也不能被反序列化为该类型的值，除非该类型是 `Pure` 值允许的类型之一。以下类型允许与纯值一起使用：
+对于纯输入，提供的唯一数据是[BCS](https://github.com/MystenLabs/sui/blob/main/crates/sui-framework/docs/bcs.md)字节，这些字节被反序列化以构造 Move 值。并非所有 Move 值都可以从 BCS 字节构造出来。这意味着即使字节与给定 Move 类型的预期布局匹配，它们也不能被反序列化为该类型的值，除非该类型是 `Pure` 值允许的类型之一。以下类型允许与纯值一起使用：
 
 - 所有原始类型：
   - `u8`
@@ -65,12 +65,12 @@ PTB的输入参数可广泛分为对象或纯值两种。这些参数的直接�
   - `u256`
   - `bool`
   - `address`
-- 一个字符串，可以是ASCII字符串 (`std::ascii::String`) 或UTF8字符串 (`std::string::String`)。在任何情况下，都会验证字节是否是具有相应编码的有效字符串。
-- 一个对象ID `sui::object::ID`。
+- 一个字符串，可以是 ASCII 字符串 (`std::ascii::String`) 或 UTF8 字符串 (`std::string::String`)。在任何情况下，都会验证字节是否是具有相应编码的有效字符串。
+- 一个对象 ID `sui::object::ID`。
 - 一个向量，`vector<T>`，其中 `T` 是对纯输入有效类型的递归检查。
 - 一个选项，`std::option::Option<T>`，其中 `T` 是对纯输入有效类型的递归检查。
 
-有趣的是，字节在类型在命令中指定之前不会被验证，例如在 `MoveCall` 或 `MakeMoveVec` 中。这意味着给定的纯输入可以用于实例化多种类型的Move值。有关更多详细信息，请参见 [Arguments section](#arguments)。
+有趣的是，字节在类型在命令中指定之前不会被验证，例如在 `MoveCall` 或 `MakeMoveVec` 中。这意味着给定的纯输入可以用于实例化多种类型的 Move 值。有关更多详细信息，请参见 [Arguments section](#arguments)。
 
 ### 结果
 

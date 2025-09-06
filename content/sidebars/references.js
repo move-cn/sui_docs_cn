@@ -31,7 +31,7 @@ const references = [
 	},
 	{
 		type: 'category',
-		label: 'Sui 命令行工具(CLI)',
+		label: 'Sui 命令行工具 (CLI)',
 		link: {
 			type: 'doc',
 			id: 'references/cli',
@@ -46,7 +46,7 @@ const references = [
 	},
 	{
 		type: 'category',
-		label: 'Sui 开发包(SDK)',
+		label: 'Sui 开发包 (SDK)',
 		link: {
 			type: 'doc',
 			id: 'references/sui-sdks',

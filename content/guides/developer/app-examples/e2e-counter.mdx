@@ -142,7 +142,7 @@ export const COUNTER_PACKAGE_ID =
 
 ## 创建计数器
 
-现在你已经发布了 Move 代码，你可以开始构建 UI 以使用 Move 包。 你需要一种方法来创建新的 `Counter` 对象。 通过创建一个新的 `CreateCounter` 组件来完成此操作：
+现在你已经发布了 Move 代码，你可以开始构建 UI 以使用 Move 包。你需要一种方法来创建新的 `Counter` 对象。通过创建一个新的 `CreateCounter` 组件来完成此操作：
 
 ```ts
 export function CreateCounter(props: { onCreated: (id: string) => void }) {
@@ -164,11 +164,11 @@ export function CreateCounter(props: { onCreated: (id: string) => void }) {
 }
 ```
 
-该组件呈现一个按钮，使用户能够创建计数器。 现在，更新你的 `create` 函数，以便它调用 Move 模块中的 `create` 函数。
+该组件呈现一个按钮，使用户能够创建计数器。现在，更新你的 `create` 函数，以便它调用 Move 模块中的 `create` 函数。
 
 为此，你需要使用适当的 `moveCall` 交易构造一个 `TransactionBlock`，然后签署并执行可编程交易块 (PTB)。
 
-首先，从 `@mysten/sui.js` 导入 `TransactionBlock`，从之前创建的constants.ts文件导入“COUNTER_PACKAGE_ID”，从 `@mysten/dapp-kit` 导入 `useSignAndExecuteTransactionBlock`。
+首先，从 `@mysten/sui.js` 导入 `TransactionBlock`，从之前创建的 constants.ts 文件导入“COUNTER_PACKAGE_ID”，从 `@mysten/dapp-kit` 导入 `useSignAndExecuteTransactionBlock`。
 ```ts
 import { useSignAndExecuteTransactionBlock } from '@mysten/dapp-kit';
 import { TransactionBlock } from '@mysten/sui.js/transactions';
@@ -231,7 +231,7 @@ function create() {
 }
 ```
 
-你现在有了一个可以创建新的 `Counter` 对象的功能组件，但如果按原样使用它，可能会遇到一些一致性问题，即你成功执行了 `TransactionBlock`，但数据尚未索引以供读取 来自 RPC 节点。 为了确保 TransactionBlock 可用，你可以使用 SuiClient 的 waitForTransactionBlock 方法。
+你现在有了一个可以创建新的 `Counter` 对象的功能组件，但如果按原样使用它，可能会遇到一些一致性问题，即你成功执行了 `TransactionBlock`，但数据尚未索引以供读取 来自 RPC 节点。为了确保 TransactionBlock 可用，你可以使用 SuiClient 的 waitForTransactionBlock 方法。
 要获取 `SuiClient` 的实例，你可以使用 dApp Kit 中的 `useSuiClient` 挂钩：
 ```ts
 import { useSignAndExecuteTransactionBlock, useSuiClient } from '@mysten/dapp-kit';
@@ -281,7 +281,7 @@ function create() {
 
 ## 设置路由
 
-现在你的用户可以创建计数器，你需要一种路由到他们的方法。 React 应用程序中的路由可能很复杂，但此示例使其保持基本。 设置你的应用程序，以便默认呈现 `CreateCounter` 组件，如果你想显示特定计数器，你可以将其 ID 放入 URL 的哈希部分。
+现在你的用户可以创建计数器，你需要一种路由到他们的方法。React 应用程序中的路由可能很复杂，但此示例使其保持基本。设置你的应用程序，以便默认呈现 `CreateCounter` 组件，如果你想显示特定计数器，你可以将其 ID 放入 URL 的哈希部分。
 
 ```ts
 import { ConnectButton, useCurrentAccount } from '@mysten/dapp-kit';
@@ -425,4 +425,4 @@ export function Counter({ id }: { id: string }) {
 }
 ```
 
-你的计数器应用程序现在已准备好进行计数。 要了解有关 dApp Kit 的更多信息，请查看 [dApp Kit 文档](https://sdk.mystenlabs.com/dapp-kit)。
+你的计数器应用程序现在已准备好进行计数。要了解有关 dApp Kit 的更多信息，请查看 [dApp Kit 文档](https://sdk.mystenlabs.com/dapp-kit)。

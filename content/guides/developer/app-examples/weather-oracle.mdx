@@ -1,21 +1,21 @@
 ---
 title: Sui 天气 Oracle
-description: 编写一个在 Move 中从 OpenWeather API 获取天气数据并每10分钟更新全球 1000 多个地点天气状况的模块（智能合约）。
+description: 编写一个在 Move 中从 OpenWeather API 获取天气数据并每 10 分钟更新全球 1000 多个地点天气状况的模块（智能合约）。
 ---
 
-本指南演示了如何在Move中编写一个模块（智能合约），在Devnet上部署它，并添加一个后端，每10分钟从OpenWeather API获取天气数据并更新每个城市的天气状况。本指南创建的dApp称为Sui天气Oracle，它为全球1000多个地点提供实时天气数据。
+本指南演示了如何在 Move 中编写一个模块（智能合约），在 Devnet 上部署它，并添加一个后端，每 10 分钟从 OpenWeather API 获取天气数据并更新每个城市的天气状况。本指南创建的 dApp 称为 Sui 天气 Oracle，它为全球 1000 多个地点提供实时天气数据。
 
-你可以访问并使用OpenWeather API的天气数据用于各种应用，例如随机性、投注、游戏、保险、旅行、教育或研究。你还可以基于城市的天气数据使用SUI天气Oracle智能合约的`mint`函数铸造天气NFT。
+你可以访问并使用 OpenWeather API 的天气数据用于各种应用，例如随机性、投注、游戏、保险、旅行、教育或研究。你还可以基于城市的天气数据使用 SUI 天气 Oracle 智能合约的`mint`函数铸造天气 NFT。
 
-本指南假定你已经[安装了Sui](../getting-started/sui-install.mdx)并了解Sui的基本知识。
+本指南假定你已经[安装了 Sui](../getting-started/sui-install.mdx)并了解 Sui 的基本知识。
 
-## Move智能合约
+## Move 智能合约
 
-与所有Sui dApps一样，Move链上的一个Move包支持Sui天气Oracle的逻辑。以下说明将指导你创建和发布该模块。
+与所有 Sui dApps 一样，Move 链上的一个 Move 包支持 Sui 天气 Oracle 的逻辑。以下说明将指导你创建和发布该模块。
 
-### 天气Oracle模块
+### 天气 Oracle 模块
 
-在开始之前，你必须初始化一个Move包。在要存储示例的目录中打开终端或控制台，并运行以下命令以创建一个名为 `weather_oracle` 的空包：
+在开始之前，你必须初始化一个 Move 包。在要存储示例的目录中打开终端或控制台，并运行以下命令以创建一个名为 `weather_oracle` 的空包：
 
 ```bash
 sui move new weather_oracle

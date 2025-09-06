@@ -1,9 +1,9 @@
 ---
 title: Sui Keytool CLI
-description: Sui CLI的keytool命令提供了多个命令级别的访问，用于管理和生成地址，以及处理私钥、签名或zkLogin。 
+description: Sui CLI 的 keytool 命令提供了多个命令级别的访问，用于管理和生成地址，以及处理私钥、签名或 zkLogin。 
 ---
 
-Sui CLI的keytool命令提供了多个命令级别的访问，用于管理和生成地址，以及处理私钥、签名或zkLogin。例如，用户可以使用 `sui keytool import [...]` 命令从Sui钱包导出私钥，并将其导入到本地Sui CLI钱包。
+Sui CLI 的 keytool 命令提供了多个命令级别的访问，用于管理和生成地址，以及处理私钥、签名或 zkLogin。例如，用户可以使用 `sui keytool import [...]` 命令从 Sui 钱包导出私钥，并将其导入到本地 Sui CLI 钱包。
 
 {@include: ../../snippets/cli-check-install.mdx}
 
@@ -60,7 +60,7 @@ Options:
 
 ## JSON 格式输出
 
-要将响应格式化为JSON而不是默认的Sui CLI输出，可以在命令后附加 `--json` 标志。例如，输出结果为极大的数据集，在较小的屏幕上可能会出现显示困难的问题。
+要将响应格式化为 JSON 而不是默认的 Sui CLI 输出，可以在命令后附加 `--json` 标志。例如，输出结果为极大的数据集，在较小的屏幕上可能会出现显示困难的问题。
 
 ## 示例
 
@@ -92,7 +92,7 @@ $ sui keytool list
 
 ### 生成新的密钥对并存储
 
-当生成ed25519密钥对时，请使用 `sui keytool generate ed25519` 命令。对于其他方案，请参阅 `sui keytool generate --help`。密钥对文件将保存在当前目录中，其文件名将是地址。文件的内容是一个33字节的 `flag || privkey` 的Base64编码字符串。
+当生成 ed25519 密钥对时，请使用 `sui keytool generate ed25519` 命令。对于其他方案，请参阅 `sui keytool generate --help`。密钥对文件将保存在当前目录中，其文件名将是地址。文件的内容是一个 33 字节的 `flag || privkey` 的 Base64 编码字符串。
 
 ```shell
 $ sui keytool generate ed25519

@@ -192,7 +192,7 @@ export default function Home() {
             为何是 Sui?
           </h1>
           <p className="text-lg sm:text-xl lg:text-3xl mb-0 px-8 md:w-1/2 w-auto mx-auto text-sui-blue-lighter inline-block">
-            Sui是第一个互联网规模的可编程区块链平台
+            Sui 是第一个互联网规模的可编程区块链平台
           </p>
         </div>
         <div className="lg:w-[1066px] width-auto mx-auto flex-none md:flex md:flex-row items-center">
@@ -228,23 +228,23 @@ export default function Home() {
         </div>
         <div className="sm:w-[840] lg:w-[1066px] w-auto my-12 text-white mx-auto md:block hidden">
           <ContentItem title="可扩展性">
-          Sui可以水平扩展以满足应用程序的需求。
+          Sui 可以水平扩展以满足应用程序的需求。
           通过增加工作人员，网络容量与 Sui 验证器处理能力的增加成正比，从而即使在网络流量较高的情况下，gas 费用也较低。
           这种可扩展性特征与其他具有刚性瓶颈的区块链形成鲜明对比。
           </ContentItem>
           <ContentItem title="Move">
             Move 设计防止了诸如可重入攻击、毒令牌和仿冒令牌批准等问题，这些是攻击者在其他平台上利用的手段，用以窃取数百万资产。
-            对安全性和表现力的强调使开发人员更容易从 Web2.0 过渡到 Web3 ，无需理解基础基础设施的复杂性。
+            对安全性和表现力的强调使开发人员更容易从 Web2.0 过渡到 Web3，无需理解基础基础设施的复杂性。
           </ContentItem>
           <ContentItem title="链上资产">
             丰富的链上资产使得基于效用的新应用和经济体能够脱离对人为稀缺性的过度依赖。
-            开发人员可以实现动态NFT，可以在应用程序特定的方式中升级、打包和分组，例如根据游戏玩法的变化进行头像和可定制物品的更改。
+            开发人员可以实现动态 NFT，可以在应用程序特定的方式中升级、打包和分组，例如根据游戏玩法的变化进行头像和可定制物品的更改。
             这种能力使 NFT 的行为完全反映在链上，从而增强了游戏内经济，使 NFT 更有价值，提供更引人入胜的反馈循环。
           </ContentItem>
           <ContentItem title="专为 Web3 打造">
-            Sui的目标是成为最易访问的智能合约平台，赋予开发人员在 Web3 中创建出色用户体验的能力。
-            为了引领下一个十亿用户，Sui为开发人员提供各种工具，以充分利用Sui区块链的威力。
-            Sui开发工具包 (SDK) 将使开发人员能够无拘无束地构建。
+            Sui 的目标是成为最易访问的智能合约平台，赋予开发人员在 Web3 中创建出色用户体验的能力。
+            为了引领下一个十亿用户，Sui 为开发人员提供各种工具，以充分利用 Sui 区块链的威力。
+            Sui 开发工具包 (SDK) 将使开发人员能够无拘无束地构建。
           </ContentItem>
         </div>
       </div>

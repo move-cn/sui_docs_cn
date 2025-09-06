@@ -81,7 +81,7 @@ Created Objects:
 ...
 ```
 
-可以看到，发布操作创建了一个`RegulatedCoinMetadata`对象，以及标准的`CoinMetadata`对象。你不需要显式调用 `freeze_object` 来冻结 `RegulatedCoinMetadata `对象，因为 `create_regulated_currency `会自动执行此操作 。
+可以看到，发布操作创建了一个`RegulatedCoinMetadata`对象，以及标准的`CoinMetadata`对象。你不需要显式调用 `freeze_object` 来冻结 `RegulatedCoinMetadata `对象，因为 `create_regulated_currency `会自动执行此操作。
 
 输出还显示发布者现在拥有的三个对象：用于包升级的 `UpgradeCap`、用于铸造或销毁代币的 `TreasuryCap`，以及用于添加或移除拒绝列表地址的 `DenyCap`。
 

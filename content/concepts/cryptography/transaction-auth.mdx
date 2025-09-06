@@ -1,26 +1,26 @@
 ---
 title: 交易身份验证
-description: 交易安全性可以说是区块链最重要的特性之一。Sui提供多种功能来保护你的交易，无论是在链上还是离线。
+description: 交易安全性可以说是区块链最重要的特性之一。Sui 提供多种功能来保护你的交易，无论是在链上还是离线。
 ---
 
-Sui上的交易身份验证功能提供了对链上数据的未经授权访问的安全性。
+Sui 上的交易身份验证功能提供了对链上数据的未经授权访问的安全性。
 
 ## 密钥和地址
 
-Sui遵循加密货币行业中广泛接受的钱包规范，包括BIP-32（及其变体SLIP-0010）、BIP-44和BIP-39，以便为用户提供密钥管理。目前，Sui支持纯Ed25519、ECDSA Secp256k1、ECDSA Secp256r1和多重签名用于签名的交易。查看 [密钥和地址](./transaction-auth/keys-addresses.mdx) 以了解更多信息。
+Sui 遵循加密货币行业中广泛接受的钱包规范，包括 BIP-32（及其变体 SLIP-0010）、BIP-44 和 BIP-39，以便为用户提供密钥管理。目前，Sui 支持纯 Ed25519、ECDSA Secp256k1、ECDSA Secp256r1 和多重签名用于签名的交易。查看 [密钥和地址](./transaction-auth/keys-addresses.mdx) 以了解更多信息。
 
 ## 签名
 
-密码学的灵活性是Sui的核心。该系统支持多种密码算法和原语，并能够在它们之间快速切换。使用Sui，你可以为你的系统选择合适的密码学解决方案，并在最新算法可用时实施它们。查看 [签名](./transaction-auth/signatures.mdx) 以了解更多信息。
+密码学的灵活性是 Sui 的核心。该系统支持多种密码算法和原语，并能够在它们之间快速切换。使用 Sui，你可以为你的系统选择合适的密码学解决方案，并在最新算法可用时实施它们。查看 [签名](./transaction-auth/signatures.mdx) 以了解更多信息。
 
 ## 多重签名
 
-Sui支持多重签名（multisig）交易，这需要多个密钥进行授权，而不是单一的单键签名。查看 [多重签名](./transaction-auth/multisig.mdx) 以了解更多信息。
+Sui 支持多重签名（multisig）交易，这需要多个密钥进行授权，而不是单一的单键签名。查看 [多重签名](./transaction-auth/multisig.mdx) 以了解更多信息。
 
 ## 离线签名
 
-Sui支持离线签名，即使用未连接到Sui网络的设备签署交易，或者在使用不依赖于Sui密钥存储的不同编程语言实现的钱包中签署交易。查看 [离线签名](./transaction-auth/offline-signing.mdx) 以了解更多信息。
+Sui 支持离线签名，即使用未连接到 Sui 网络的设备签署交易，或者在使用不依赖于 Sui 密钥存储的不同编程语言实现的钱包中签署交易。查看 [离线签名](./transaction-auth/offline-signing.mdx) 以了解更多信息。
 
 ## 意图签名
 
-在Sui中，意图是一个紧凑的结构，充当签名承诺的消息的域分隔器。签名承诺的数据是一个意图消息。Sui中的所有签名都必须承诺一个意图消息，而不是消息本身。查看 [意图签名](./transaction-auth/intent-signing.mdx) 以了解更多信息。
+在 Sui 中，意图是一个紧凑的结构，充当签名承诺的消息的域分隔器。签名承诺的数据是一个意图消息。Sui 中的所有签名都必须承诺一个意图消息，而不是消息本身。查看 [意图签名](./transaction-auth/intent-signing.mdx) 以了解更多信息。

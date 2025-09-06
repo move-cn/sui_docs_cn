@@ -45,7 +45,7 @@ cargo build --release --bin sui-node
 
 ## 配置
 
-Sui 节点通过提供的单一配置文件作为参数来运行，例如:
+Sui 节点通过提供的单一配置文件作为参数来运行，例如：
 
 `./sui-node --config-path /opt/sui/config/validator.yaml`.
 
@@ -87,7 +87,7 @@ du -sh /opt/sui/db/authorities_db
 du -sh /opt/sui/db/consensus_db
 ```
 
-- 删除本地 Sui 节点数据库:
+- 删除本地 Sui 节点数据库：
 
 ```shell
 sudo systemctl stop sui-node
@@ -105,7 +105,7 @@ Sui 节点使用以下键：
 | network.key  | ed25519  | narwhal primary, sui state sync |
 | worker.key   | ed25519  | validate narwhal workers        |
 
-这些配置在[Sui节点配置文件](#configuration)中进行了设置。
+这些配置在[Sui 节点配置文件](#configuration)中进行了设置。
 
 ## 监控
 

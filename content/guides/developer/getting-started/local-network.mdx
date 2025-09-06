@@ -161,7 +161,7 @@ curl --location --request POST 'http://127.0.0.1:9123/gas' \
 sui client gas
 ```
 
-响应类似于以下内容，但具有不同的ID：
+响应类似于以下内容，但具有不同的 ID：
 
 ```shell
 ╭────────────────────────────────────────────────────────────────────┬────────────╮
@@ -191,33 +191,33 @@ pnpm install
 pnpm turbo build
 ```
 
-如果你遇到Turbo Build的错误，请确认没有`package-lock.json'。 如果文件存在，请将其删除，然后再次运行命令。
+如果你遇到 Turbo Build 的错误，请确认没有`package-lock.json'。如果文件存在，请将其删除，然后再次运行命令。
 
-###在你的本地网络上设置SUI Explorer
+###在你的本地网络上设置 SUI Explorer
 
-要将实时SUI Explorer连接到你的本地网络，请打开URL：[https：//suiexplorer.com/?network=local]（https://suiexplorer.com/?network=local）。 SUI Explorer的实时版本可能不包括SUI Repo的“ Main”分支中添加的最新更新。 要使用SUI Explorer，其中包括最新更新，请从SUI Repo的本地克隆中安装和运行SUI Explorer。
+要将实时 SUI Explorer 连接到你的本地网络，请打开 URL：[https：//suiexplorer.com/?network=local]（https://suiexplorer.com/?network=local）。SUI Explorer 的实时版本可能不包括 SUI Repo 的“Main”分支中添加的最新更新。要使用 SUI Explorer，其中包括最新更新，请从 SUI Repo 的本地克隆中安装和运行 SUI Explorer。
 
-从“ sui”根文件夹中运行以下命令：
+从“sui”根文件夹中运行以下命令：
 
-**注意：**运行已安装`pnpm`的命令。 有关详细信息，请参见[在本地安装SUI Wallet和Sui Explorer]（＃安装sui-wallet and-sui-explorer）。
+**注意：**运行已安装`pnpm`的命令。有关详细信息，请参见[在本地安装 SUI Wallet 和 Sui Explorer]（＃安装 sui-wallet and-sui-explorer）。
 
 ```bash
 pnpm explorer dev
 ```
 
-命令完成后，通过以下URL打开你的本地SUI Explorer：[http：// localhost：3000/]（http：// localhost：3000/）。
+命令完成后，通过以下 URL 打开你的本地 SUI Explorer：[http：// localhost：3000/]（http：// localhost：3000/）。
 
-有关SUI Explorer的更多详细信息，请参见[Explorer Readme]（https://github.com/mystenlabs/sui/sui/blob/main/main/main/apps/explorer/readme.md#set-up）。
+有关 SUI Explorer 的更多详细信息，请参见[Explorer Readme]（https://github.com/mystenlabs/sui/sui/blob/main/main/main/apps/explorer/readme.md#set-up）。
 
-##设置当地的SUI钱包
+##设置当地的 SUI 钱包
 
-你还可以使用本地SUI钱包来测试本地网络。 然后，你可以在本地SUI Explorer上看到从本地SUI钱包执行的交易。
+你还可以使用本地 SUI 钱包来测试本地网络。然后，你可以在本地 SUI Explorer 上看到从本地 SUI 钱包执行的交易。
 
-**注意：**要运行命令，你必须安装`pnpm`。 有关详细信息，请参见[在本地安装SUI Wallet和Sui Explorer]（＃安装sui-wallet and-sui-explorer）。
+**注意：**要运行命令，你必须安装`pnpm`。有关详细信息，请参见[在本地安装 SUI Wallet 和 Sui Explorer]（＃安装 sui-wallet and-sui-explorer）。
 
-在启动SUI Wallet应用程序之前，请更新其默认环境，以指向你的本地网络。 为此，首先制作`sui/apps/wallet/configs/vosings/.env.defaults“并将其重命名为同一目录中的.env”的副本。 在你的`.env`文件中，编辑第一行读取`api_env = local`然后保存文件。
+在启动 SUI Wallet 应用程序之前，请更新其默认环境，以指向你的本地网络。为此，首先制作`sui/apps/wallet/configs/vosings/.env.defaults“并将其重命名为同一目录中的.env”的副本。 在你的`.env`文件中，编辑第一行读取`api_env = local`然后保存文件。
 
-从“ SUI”根文件夹中运行以下命令，以在本地网络上启动SUI钱包：
+从“SUI”根文件夹中运行以下命令，以在本地网络上启动 SUI 钱包：
 
 ```bash
 pnpm wallet dev

@@ -17,7 +17,7 @@ public fun spend<T>(token: Token<T>, ctx: &mut TxContext): ActionRequest<T>;
 
 ## 消费的 Token
 
-“消费” 操作的 `ActionRequest` 包含被消费的 `Token` 的 `Balance`，可以通过 [使用 `TreasuryCap` 确认](./action-request#confirming-with-treasurycap) 或者 [交付给 TokenPolicy](./action-request#confirming-with-tokenpolicy)。在第一种情况下，余额将直接在 `TreasuryCap` 中 "销毁"，在第二种情况下，它将被交付到 TokenPolicy 的 "spent_balance"。
+“消费”操作的 `ActionRequest` 包含被消费的 `Token` 的 `Balance`，可以通过 [使用 `TreasuryCap` 确认](./action-request#confirming-with-treasurycap) 或者 [交付给 TokenPolicy](./action-request#confirming-with-tokenpolicy)。在第一种情况下，余额将直接在 `TreasuryCap` 中 "销毁"，在第二种情况下，它将被交付到 TokenPolicy 的 "spent_balance"。
 
 已消费的余额无法以任何方式使用，也不可能 "提取" 它。唯一可用的操作是 ["刷新"](./token-policy#consume-spent-balance) - 通过提供 `TreasuryCap` 来销毁 `spent_balance`。
 

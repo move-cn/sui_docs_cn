@@ -1,64 +1,64 @@
 ---
-title: Sui全节点配置
-description: 运行Sui全节点以验证区块链活动，如交易、检查点和时期更改。
+title: Sui 全节点配置
+description: 运行 Sui 全节点以验证区块链活动，如交易、检查点和时期更改。
 ---
 
 :::info
 
-这些说明适用于高级用户。如果你只需要一个本地开发环境，你应该按照[创建本地Sui网络](../developer/getting-started/local-network.mdx)中的说明创建本地全节点、验证器和水龙头。
+这些说明适用于高级用户。如果你只需要一个本地开发环境，你应该按照[创建本地 Sui 网络](../developer/getting-started/local-network.mdx)中的说明创建本地全节点、验证器和水龙头。
 
 :::
 
-Sui全节点验证区块链活动，包括交易、检查点和时期更改。每个全节点都存储并为区块链状态和历史提供查询服务。
+Sui 全节点验证区块链活动，包括交易、检查点和时期更改。每个全节点都存储并为区块链状态和历史提供查询服务。
 
 此角色使验证器能够专注于为服务和处理交易。当验证器提交一组新的交易（或交易块）时，验证器将该块推送到所有连接的全节点，然后这些全节点将为客户端的查询提供服务。
 
 ## 特性
 
-Sui全节点：
+Sui 全节点：
 - 跟踪并验证区块链的状态，独立并在本地进行。
 - 为客户端提供读取请求服务。
 
 ## 状态同步
-Sui全节点与验证器同步以接收网络上的新交易。
+Sui 全节点与验证器同步以接收网络上的新交易。
 
-一笔交易需要与2f+1个验证器进行几轮通信，以形成交易证书（TxCert）。
+一笔交易需要与 2f+1 个验证器进行几轮通信，以形成交易证书（TxCert）。
 
 此同步过程包括：
 
-1. 跟随2f+1个验证器并监听新提交的交易。
-1. 确保2f+1个验证器认识该交易并且它达到最终性。
+1. 跟随 2f+1 个验证器并监听新提交的交易。
+1. 确保 2f+1 个验证器认识该交易并且它达到最终性。
 1. 在本地执行交易并更新本地数据库。
 
-此同步过程要求至少听取2f+1个验证器，以确保全节点已正确处理所有新交易。Sui将通过引入检查点和与其他全节点同步的能力来改进同步过程。
+此同步过程要求至少听取 2f+1 个验证器，以确保全节点已正确处理所有新交易。Sui 将通过引入检查点和与其他全节点同步的能力来改进同步过程。
 
 ## 架构
 
-Sui全节点本质上是网络状态的只读视图。与验证器节点不同，全节点无法签署交易，尽管它们可以通过重新执行先前由验证器半数提交的交易来验证链的完整性。
+Sui 全节点本质上是网络状态的只读视图。与验证器节点不同，全节点无法签署交易，尽管它们可以通过重新执行先前由验证器半数提交的交易来验证链的完整性。
 
-目前，Sui全节点保留链的完整历史。
+目前，Sui 全节点保留链的完整历史。
 
-验证器节点仅存储对象图前沿上的最新交易（例如，具有>0未花费输出对象的交易）。
+验证器节点仅存储对象图前沿上的最新交易（例如，具有>0 未花费输出对象的交易）。
 
 ## 全节点设置
 
-按照这里的说明运行你自己的Sui全节点。
+按照这里的说明运行你自己的 Sui 全节点。
 
 ### 硬件要求
 
-运行Sui全节点的建议最低硬件要求：
+运行 Sui 全节点的建议最低硬件要求：
 
-- CPU：8个物理核心/16个虚拟核心
+- CPU：8 个物理核心/16 个虚拟核心
 - RAM：128 GB
-- 存储（SSD）：4 TB NVMe驱动器
+- 存储（SSD）：4 TB NVMe 驱动器
 
 ### 软件要求
 
-Sui建议在Linux上运行Sui全节点。Sui支持Ubuntu和Debian发行版。你也可以在macOS上运行Sui全节点。
+Sui 建议在 Linux 上运行 Sui 全节点。Sui 支持 Ubuntu 和 Debian 发行版。你也可以在 macOS 上运行 Sui 全节点。
 
-确保[更新Rust](https://doc.rust-lang.org/book/ch01-01-installation.html#updating-and-uninstalling)。
+确保[更新 Rust](https://doc.rust-lang.org/book/ch01-01-installation.html#updating-and-uninstalling)。
 
-使用以下命令安装额外的Linux依赖项。
+使用以下命令安装额外的 Linux 依赖项。
 
 ```shell
 sudo apt-get update \
@@ -79,42 +79,42 @@ cmake
 
 ## 配置全节点
 
-你可以通过使用Docker或从源代码构建来配置Sui全节点。
+你可以通过使用 Docker 或从源代码构建来配置 Sui 全节点。
 
-### 使用Docker Compose
+### 使用 Docker Compose
 
-按照[Full node Docker Readme](https://github.com/MystenLabs/sui/tree/main/docker/fullnode#readme)中的说明来运行Sui全节点，包括[重置环境](https://github.com/MystenLabs/sui/tree/main/docker/fullnode#reset-the-environment)。
+按照[Full node Docker Readme](https://github.com/MystenLabs/sui/tree/main/docker/fullnode#readme)中的说明来运行 Sui 全节点，包括[重置环境](https://github.com/MystenLabs/sui/tree/main/docker/fullnode#reset-the-environment)。
 
-### 设置本地Sui存储库
+### 设置本地 Sui 存储库
 
-你必须从Sui GitHub存储库获取最新的源文件。
-1. 设置Sui存储库的分支：
-    1. 转到GitHub上的[Sui存储库](https://github.com/MystenLabs/sui)，并单击屏幕右上角的Fork按钮。
-    1. 将Sui存储库的个人分支克隆到本地计算机（确保将你的GitHub用户名插入到URL中）：
+你必须从 Sui GitHub 存储库获取最新的源文件。
+1. 设置 Sui 存储库的分支：
+    1. 转到 GitHub 上的[Sui 存储库](https://github.com/MystenLabs/sui)，并单击屏幕右上角的 Fork 按钮。
+    1. 将 Sui 存储库的个人分支克隆到本地计算机（确保将你的 GitHub 用户名插入到 URL 中）：
     `git clone https://github.com/<YOUR-GITHUB-USERNAME>/sui.git`
 1. 进入你的`sui`存储库：
     `cd sui`
-1. 将Sui存储库设置为git远程：
+1. 将 Sui 存储库设置为 git 远程：
     `git remote add upstream https://github.com/MystenLabs/sui`
 1. 同步你的分支：
     `git fetch upstream`
-1. 检出与你想要运行的网络版本相关联的分支（例如，使用`devnet`来运行Devnet全节点）：
+1. 检出与你想要运行的网络版本相关联的分支（例如，使用`devnet`来运行 Devnet 全节点）：
     `git checkout --track upstream/<BRANCH-NAME>`
 
 ### 从源代码设置全节点 {#set-up-from-source}
 
 打开终端或控制台，转到你在前面步骤中下载的`sui`目录，完成以下步骤：
 1. 安装所需的先决条件。
-1. 复制[Full node YAML模板](https://github.com/MystenLabs/sui/blob/main/crates/sui-config/data/fullnode-template.yaml)：
+1. 复制[Full node YAML 模板](https://github.com/MystenLabs/sui/blob/main/crates/sui-config/data/fullnode-template.yaml)：
     `cp crates/sui-config/data/fullnode-template.yaml fullnode.yaml`
 1. 下载要使用的网络的创世块：
-    - [Devnet创世块](https://github.com/MystenLabs/sui-genesis/raw/main/devnet/genesis.blob)：
+    - [Devnet 创世块](https://github.com/MystenLabs/sui-genesis/raw/main/devnet/genesis.blob)：
         `curl -fLJO https://github.com/MystenLabs/sui-genesis/raw/main/devnet/genesis.blob`
-    - [Testnet创世块](https://github.com/MystenLabs/sui-genesis/raw/main/testnet/genesis.blob)：
+    - [Testnet 创世块](https://github.com/MystenLabs/sui-genesis/raw/main/testnet/genesis.blob)：
         `curl -fLJO https://github.com/MystenLabs/sui-genesis/raw/main/testnet/genesis.blob`
-    - [Mainnet创世块](https://github.com/MystenLabs/sui-genesis/raw/main/mainnet/genesis.blob)：
+    - [Mainnet 创世块](https://github.com/MystenLabs/sui-genesis/raw/main/mainnet/genesis.blob)：
         `curl -fLJO https://github.com/MystenLabs/sui-genesis/raw/main/mainnet/genesis.blob`
-1. 仅适用于Testnet全节点：编辑`fullnode.yaml`文件以包含状态同步的对等节点。在当前配置的末尾追加以下内容：
+1. 仅适用于 Testnet 全节点：编辑`fullnode.yaml`文件以包含状态同步的对等节点。在当前配置的末尾追加以下内容：
     ```shell
     p2p-config:
         seed-peers:
@@ -125,8 +125,8 @@ cmake
             - peer-id: 9393d6056bb9c9d8475a3cf3525c747257f17c6a698a7062cbbd1875bc6ef71e
               address: /dns/mel-tnt-ssfn-00.testnet.sui.io/udp/8084
     ```
-1. 可选：跳过此步骤以接受资源的默认路径。编辑fullnode.yaml文件以使用自定义路径。
-1. 使用Full节点数据库路径更新`db-path`字段。
+1. 可选：跳过此步骤以接受资源的默认路径。编辑 fullnode.yaml 文件以使用自定义路径。
+1. 使用 Full 节点数据库路径更新`db-path`字段。
     `db-path: "/db-files/sui-fullnode"`
 1. 使用创世块路径更新`genesis-file-location`：
     ```shell
@@ -136,20 +136,20 @@ cmake
 
 ### 启动服务
 
-此时，你的Sui全节点已准备好连接到Sui网络。
+此时，你的 Sui 全节点已准备好连接到 Sui 网络。
 
-1. 打开终端或控制台，进入sui目录。
-1. 启动Sui全节点：
+1. 打开终端或控制台，进入 sui 目录。
+1. 启动 Sui 全节点：
     `cargo run --release --bin sui-node -- --config-path fullnode.yaml`
-1. 可选：通过JSON-RPC通过websocket发布/订阅通知。
+1. 可选：通过 JSON-RPC 通过 websocket 发布/订阅通知。
 
-如果你的设置成功，你的Sui全节点现在已连接到适当的网络。
+如果你的设置成功，你的 Sui 全节点现在已连接到适当的网络。
 
-你的全节点为Sui JSON-RPC API的读取端点提供服务：`http://127.0.0.1:9000`。
+你的全节点为 Sui JSON-RPC API 的读取端点提供服务：`http://127.0.0.1:9000`。
 
 ### 故障排除
 
-如果收到`cannot find -lpq`错误，则缺少`libpq`库。在Linux上使用`sudo apt-get install libpq-dev`进行安装，或在macOS上使用`brew install libpq`。在macOS上安装后，请使用`brew link --force libpq`创建Homebrew链接。有关更多上下文，请参考[Stack Overflow上的问题](https://stackoverflow.com/questions/70313347/ld-library-not-found-for-lpq-when-build-rust-in-macos?rq=1)。
+如果收到`cannot find -lpq`错误，则缺少`libpq`库。在 Linux 上使用`sudo apt-get install libpq-dev`进行安装，或在 macOS 上使用`brew install libpq`。在 macOS 上安装后，请使用`brew link --force libpq`创建 Homebrew 链接。有关更多上下文，请参考[Stack Overflow 上的问题](https://stackoverflow.com/questions/70313347/ld-library-not-found-for-lpq-when-build-rust-in-macos?rq=1)。
 
 如果收到以下错误：
 
@@ -157,33 +157,33 @@ cmake
 panicked at error binding to 0.0.0.0:9184: error creating server listener: Address already in use (os error 98)
 ```
 
-然后，将你的fullnode.yaml文件中的指标地址更新为使用端口`9180`。
+然后，将你的 fullnode.yaml 文件中的指标地址更新为使用端口`9180`。
 
 ```shell
 metrics-address: "0.0.0.0:9180"
 ```
 
-## 使用你的全节点的Sui Explorer
+## 使用你的全节点的 Sui Explorer
 
-[Sui Explorer](https://suiexplorer.com/)支持连接到自定义RPC URL和本地网络。你可以将Explorer指向你的本地全节点，查看它从网络同步的交易。
+[Sui Explorer](https://suiexplorer.com/)支持连接到自定义 RPC URL 和本地网络。你可以将 Explorer 指向你的本地全节点，查看它从网络同步的交易。
 1. 打开浏览器并转到：https://suiexplorer.com/
 1. 在右上角的网络下拉
 
-菜单（或较小屏幕上的三条杠）中点击**Mainnet**，选择**Local**以连接到本地网络，或选择**Custom RPC URL**，然后输入URL。
+菜单（或较小屏幕上的三条杠）中点击**Mainnet**，选择**Local**以连接到本地网络，或选择**Custom RPC URL**，然后输入 URL。
 
-Sui Explorer显示有关所选网络的信息。
+Sui Explorer 显示有关所选网络的信息。
 
 ## 监控
 
-使用Logging、Tracing、Metrics和Observability中的说明监视你的全节点。
+使用 Logging、Tracing、Metrics 和 Observability 中的说明监视你的全节点。
 
-默认的度量端口是`9184`。要更改端口，请编辑你的fullnode.yaml文件。
+默认的度量端口是`9184`。要更改端口，请编辑你的 fullnode.yaml 文件。
 
 ## 更新你的全节点
 
-每当Sui发布新版本时，你必须使用发布更新你的全节点，以确保其与连接的网络兼容。例如，如果你使用Sui Testnet，则应安装运行在Sui Testnet上的Sui版本。
+每当 Sui 发布新版本时，你必须使用发布更新你的全节点，以确保其与连接的网络兼容。例如，如果你使用 Sui Testnet，则应安装运行在 Sui Testnet 上的 Sui 版本。
 
-### 使用Docker Compose进行更新
+### 使用 Docker Compose 进行更新
 
 按照[重置环境](https://github.com/MystenLabs/sui/tree/main/docker/fullnode#reset-the-environment)的说明进行更新，即通过运行以下命令：
 
@@ -196,7 +196,7 @@ docker-compose down --volumes
 如果你按照从源代码构建的说明进行操作，请使用以下步骤更新你的完整节点：
 
 1. 关闭正在运行的完整节点。
-2. 进入你的本地Sui存储库所在的目录：
+2. 进入你的本地 Sui 存储库所在的目录：
     ```shell
     cd sui
     ```
@@ -227,13 +227,13 @@ docker-compose down --volumes
     cargo run --release --bin sui-node -- --config-path fullnode.yaml
     ```
     
-你的全节点开始于： http://127.0.0.1:9000.
+你的全节点开始于：http://127.0.0.1:9000.
 
 ## 对象修剪 {#object-pruning}
 
-Sui在事务执行的过程中向数据库添加新的对象版本。这使得以前的版本可以进行垃圾收集。然而，如果不进行修剪，这可能导致数据库性能下降并且需要大量的存储空间。Sui在每个检查点中识别出适合进行修剪的对象，然后在后台执行修剪。
+Sui 在事务执行的过程中向数据库添加新的对象版本。这使得以前的版本可以进行垃圾收集。然而，如果不进行修剪，这可能导致数据库性能下降并且需要大量的存储空间。Sui 在每个检查点中识别出适合进行修剪的对象，然后在后台执行修剪。
 
-你可以通过在 `fullnode.yaml` 文件中添加 `authority-store-pruning-config` 配置来启用Sui节点的修剪：
+你可以通过在 `fullnode.yaml` 文件中添加 `authority-store-pruning-config` 配置来启用 Sui 节点的修剪：
 
 ```yaml
 authority-store-pruning-config:
@@ -267,9 +267,9 @@ authority-store-pruning-config:
 ```
 ## 事务修剪 {#transaction-pruning}
 
-事务修剪会从数据库中删除先前的事务和影响。Sui周期性地创建检查点。每个检查点包含在检查点期间发生的事务及其相关的影响。
+事务修剪会从数据库中删除先前的事务和影响。Sui 周期性地创建检查点。每个检查点包含在检查点期间发生的事务及其相关的影响。
 
-Sui在检查点完成后后台执行事务修剪。
+Sui 在检查点完成后后台执行事务修剪。
 
 你可以通过将 `num-epochs-to-retain-for-checkpoints` 添加到节点的 `authority-store-pruning-config` 配置来启用 Full 节点或 Validator 节点的事务修剪：
 

@@ -106,7 +106,7 @@ sui keytool multi-sig-address --pks <PUBLIC-KEY-ED25519> <PUBLIC-KEY-SECPK1> <PU
 ╰─────────────────┴────────────────────────────────────────────────────────────────────────────────────╯
 ```
 
-## 第4步：向多重签名地址发送对象
+## 第 4 步：向多重签名地址发送对象
 
 此示例使用默认 URL 从本地网络请求 gas，遵循 [连接到本地网络](/guides/developer/getting-started/local-network.mdx) 中的指导。如果在跟随进行操作，请确保用前一步中获得的地址替换 `<MULTISIG-ADDR>`。
 
@@ -120,9 +120,9 @@ curl --location --request POST 'http://127.0.0.1:9123/gas' --header 'Content-Typ
 {"transferred_gas_objects":[{"amount":200000,"id":"<OBJECT-ID>", ...}]}
 ```
 
-## 步骤5：序列化任何交易
+## 步骤 5：序列化任何交易
 
-本节演示如何使用属于多签地址的对象，并将要签名的转账序列化。`tx_bytes` 值可以是任何序列化的交易数据，其中发送者是多签地址。在`sui client -h`的支持命令中（`publish`、`upgrade`、`call`、`transfer`、`transfer-sui`、`pay`、`pay-all-sui`、`pay-sui`、`split`、`merge-coin`），使用`--serialize-unsigned-transaction`标志以输出Base64编码的交易字节。
+本节演示如何使用属于多签地址的对象，并将要签名的转账序列化。`tx_bytes` 值可以是任何序列化的交易数据，其中发送者是多签地址。在`sui client -h`的支持命令中（`publish`、`upgrade`、`call`、`transfer`、`transfer-sui`、`pay`、`pay-all-sui`、`pay-sui`、`split`、`merge-coin`），使用`--serialize-unsigned-transaction`标志以输出 Base64 编码的交易字节。
 
 ```shell
 sui client transfer --to <SUI-ADDRESS> --object-id <OBJECT-ID> --gas-budget <GAS-AMOUNT> --serialize-unsigned-transaction
@@ -130,7 +130,7 @@ sui client transfer --to <SUI-ADDRESS> --object-id <OBJECT-ID> --gas-budget <GAS
 Raw tx_bytes to execute: <TX_BYTES>
 ```
 
-## 步骤6：使用两个密钥签名交易
+## 步骤 6：使用两个密钥签名交易
 
 使用以下代码示例，使用`sui.keystore`中的两个密钥对交易进行签名。只要将其序列化为`flag || sig || pk`，你可以使用其他工具完成此操作。
 
@@ -146,7 +146,7 @@ Raw tx_bytes to execute: <TX_BYTES>
 Serialized signature (`flag || sig || pk` in Base64): $SIG_2
 ```
 
-## 步骤7：将单个签名合并为多签名
+## 步骤 7：将单个签名合并为多签名
 
 此示例演示如何将两个签名合并：
 
@@ -160,7 +160,7 @@ multisig serialized: <SERIALIZED-MULTISIG>
 
 你只需要参与签名的签署者的签名，其权重总和`>=k`。你必须提供所有公钥及其权重，以及定义多签地址的阈值。
 
-## 步骤8：使用多签执行交易
+## 步骤 8：使用多签执行交易
 
 使用`sui client`来执行使用多签的交易：
 
