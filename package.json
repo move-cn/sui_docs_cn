@@ -8,6 +8,12 @@
   "lint-staged": {
     "content/**/*.{md,mdx}": [
       "autocorrect --fix"
+    ],
+    "README.md": [
+      "autocorrect --fix"
+    ],
+    "site/src/pages/**/*.js": [
+      "autocorrect --fix"
     ]
   }
 }
